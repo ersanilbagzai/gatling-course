@@ -40,6 +40,11 @@ public final class ApiEndpoints {
           jsonPath("$.category").saveAs("category"),
           jsonPath("$.price").ofDouble().saveAs("price"));
 
+  // Reads #{productId}. Same call as product, own name, so retries get their own row. Saves price
+  public static final HttpRequestActionBuilder deal = http("Open deal")
+      .get("/api/products/#{productId}")
+      .check(jsonPath("$.price").ofDouble().saveAs("price"));
+
   // Reads #{token} and #{productId}. Saves cartId
   public static final HttpRequestActionBuilder addToCart = http("Add to cart")
       .post("/api/cart/items")
