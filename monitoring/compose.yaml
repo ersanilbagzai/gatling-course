@@ -1,0 +1,30 @@
+# Lecture 15.4: Prometheus and Grafana for the ShopLite running on your machine (port 8080).
+# ShopLite itself is NOT in this file: start it as usual (java -jar or ./mvnw spring-boot:run),
+# with any bottleneck switch you want, and these two containers watch it.
+# Start: docker compose -f monitoring/compose.yaml up -d    Stop: docker compose -f monitoring/compose.yaml down
+name: shoplite-monitoring
+
+services:
+  prometheus:
+    # scrapes http://host.docker.internal:8080/actuator/prometheus every 5 s; UI on localhost:9090
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      # Docker Desktop knows host.docker.internal already; Linux needs this line
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    # the "ShopLite RED and USE" dashboard, no login (anonymous viewer); UI on localhost:3000
+    image: grafana/grafana:13.3.3
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/shoplite-red-use.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
