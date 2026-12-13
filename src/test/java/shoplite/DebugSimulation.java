@@ -21,6 +21,11 @@ public class DebugSimulation extends Simulation {
           .post("/api/auth/login")
           .body(StringBody("{\"username\":\"user0001\",\"password\":\"shoplite\"}"))
           .check(jsonPath("$.accessToken").saveAs("token")))
+      .exec(session -> {
+        System.out.println(session);
+        System.out.println("token = " + session.getString("token"));
+        return session;
+      })
       .exec(http("Add to cart")
           .post("/api/cart/items")
           .header("Authorization", "Bearer #{token}")
