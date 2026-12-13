@@ -43,4 +43,19 @@ public final class Settings {
 
   // -DholdSeconds=20 : how long the load holds at its level, in seconds (default 20, lectures 11.2 and 11.4)
   public static final int HOLD_SECONDS = Integer.getInteger("holdSeconds", 20);
+
+  // -DstepRate=2 : stairs, users per second added at each level (default 2, lecture 11.3)
+  public static final double STEP_RATE = Double.parseDouble(System.getProperty("stepRate", "2"));
+
+  // -Dlevels=4 : stairs, how many levels (default 4, lecture 11.3)
+  public static final int LEVELS = Integer.getInteger("levels", 4);
+
+  // -DlevelSeconds=8 : stairs, how long each level lasts, in seconds (default 8, lecture 11.3)
+  public static final int LEVEL_SECONDS = Integer.getInteger("levelSeconds", 8);
+
+  // -DpeakUsers=100 : spike, how many users stressPeakUsers bunches into 20 s (default 100, lecture 11.3)
+  public static final int PEAK_USERS = Integer.getInteger("peakUsers", 100);
+
+  // -Dshape=spike : which shape lecture 11.3 runs: stairs or spike (default stairs)
+  public static final String SHAPE = System.getProperty("shape", "stairs");
 }
