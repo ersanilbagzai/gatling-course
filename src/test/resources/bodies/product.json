@@ -1,0 +1,7 @@
+{
+  "name": "Course Mug",
+  "category": "Mugs",
+  "price": 9.99,
+  "stock": 10,
+  "description": "Created by #{username}"
+}
