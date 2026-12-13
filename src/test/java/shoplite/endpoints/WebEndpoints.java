@@ -31,6 +31,13 @@ public final class WebEndpoints {
           css("input[name=productId]", "value").saveAs("productId"),
           css("input[name=_csrf]", "value").saveAs("csrf"));
 
+  // Reads #{searchTerm}. Saves productId (the first result) and a fresh csrf (lecture 10.4)
+  public static final HttpRequestActionBuilder searchFor = http("Search page")
+      .get("/shop/products").queryParam("q", "#{searchTerm}")
+      .check(
+          css("input[name=productId]", "value").saveAs("productId"),
+          css("input[name=_csrf]", "value").saveAs("csrf"));
+
   // Reads #{productId} and #{csrf}. Gatling follows the redirect to the cart page
   public static final HttpRequestActionBuilder addToCart = http("Add to cart")
       .post("/shop/cart/add")
