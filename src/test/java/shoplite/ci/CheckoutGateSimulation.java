@@ -31,6 +31,9 @@ public class CheckoutGateSimulation extends Simulation {
             forAll().failedRequests().percent().lt(1.0),
             // details: one request, by its path. Checkout sits inside the "Buy" group
             details("Buy", "Checkout").responseTime().percentile(95.0).lt(800),
+            // Lecture 16.7: the regression budget. A healthy checkout is ~15 ms here, so 150 ms = 10x headroom.
+            // The SLO above stays green on a checkout 20 times slower; this line goes red
+            details("Buy", "Checkout").responseTime().percentile(95.0).lt(150),
             // details: one group. Its time is the sum of its response times, without pauses
             details("Buy").responseTime().percentile(95.0).lt(1500),
             // Throughput: did we really send the load we planned? (about 6 requests per shopper)
