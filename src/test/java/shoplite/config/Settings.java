@@ -28,4 +28,13 @@ public final class Settings {
 
   // -DrefreshBefore=60 : refresh a JWT when it has fewer seconds left than this (default 60, lecture 9.2)
   public static final int REFRESH_BEFORE = Integer.getInteger("refreshBefore", 60);
+
+  // -DarrivalRate=5 : open model, new users arriving per second (default 5, lecture 11.1). Fractions allowed
+  public static final double ARRIVAL_RATE = Double.parseDouble(System.getProperty("arrivalRate", "5"));
+
+  // -DpeakRate=10 : open model, arrivals per second at the top of a ramp (default 10, lecture 11.1)
+  public static final double PEAK_RATE = Double.parseDouble(System.getProperty("peakRate", "10"));
+
+  // -DrampSeconds=20 : how long a ramp lasts, in seconds (default 20, lecture 11.1)
+  public static final int RAMP_SECONDS = Integer.getInteger("rampSeconds", 20);
 }
