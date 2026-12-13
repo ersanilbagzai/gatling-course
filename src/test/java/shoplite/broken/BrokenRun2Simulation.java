@@ -20,6 +20,6 @@ public class BrokenRun2Simulation extends Simulation {
               http("Sync product 6").get("/api/products/6")));
 
   {
-    setUp(partnerSync.injectOpen(constantUsersPerSec(10).during(30))).protocols(Protocols.SHOPLITE);
+    setUp(partnerSync.injectOpen(constantUsersPerSec(10).during(30))).protocols(Protocols.SHOPLITE.shareConnections());
   }
 }
