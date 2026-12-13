@@ -1,2 +1,4 @@
 /target
 /.mvn/wrapper/*.jar
+# Lecture 9.5: keys made by mtls/make-certs.sh stay on your machine
+*.p12
