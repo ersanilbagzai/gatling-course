@@ -9,9 +9,7 @@ import io.gatling.javaapi.http.*;
 public class ThreeEndpointsSimulation extends Simulation {
 
   // 1. Protocol: where requests go and the headers they share
-  HttpProtocolBuilder httpProtocol = http
-      .baseUrl("http://localhost:8080")
-      .acceptHeader("application/json");
+  HttpProtocolBuilder httpProtocol = Protocols.SHOPLITE;
 
   // 2. Scenario: what one virtual user does
   ScenarioBuilder browse = scenario("Browse three endpoints")
