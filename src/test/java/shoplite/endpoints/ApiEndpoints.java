@@ -11,11 +11,33 @@ public final class ApiEndpoints {
 
   private ApiEndpoints() {}
 
-  // Reads #{username}. Saves token
+  // Reads #{username}. Saves token, refreshToken and tokenExpiresAt
   public static final HttpRequestActionBuilder login = http("API login")
       .post("/api/auth/login")
       .body(StringBody("{\"username\":\"#{username}\",\"password\":\"" + Settings.PASSWORD + "\"}")).asJson()
-      .check(jsonPath("$.accessToken").saveAs("token"));
+      .check(
+          jsonPath("$.accessToken").saveAs("token"),
+          jsonPath("$.refreshToken").saveAs("refreshToken"),
+          jsonPath("$.expiresIn").ofInt()
+              .transform(seconds -> System.currentTimeMillis() + seconds * 1000L)
+              .saveAs("tokenExpiresAt"));
+
+  // Reads #{refreshToken}. Saves a new token, refreshToken and tokenExpiresAt
+  public static final HttpRequestActionBuilder refresh = http("Refresh token")
+      .post("/api/auth/refresh")
+      .body(StringBody("{\"refreshToken\":\"#{refreshToken}\"}")).asJson()
+      .check(
+          jsonPath("$.accessToken").saveAs("token"),
+          jsonPath("$.refreshToken").saveAs("refreshToken"),
+          jsonPath("$.expiresIn").ofInt()
+              .transform(seconds -> System.currentTimeMillis() + seconds * 1000L)
+              .saveAs("tokenExpiresAt"));
+
+  // Reads #{token}. Saves cartId (ShopLite creates an empty cart if the user has none)
+  public static final HttpRequestActionBuilder myCart = http("My cart")
+      .get("/api/cart")
+      .header("Authorization", "Bearer #{token}")
+      .check(jsonPath("$.cartId").saveAs("cartId"));
 
   // Saves productId (the first result)
   public static final HttpRequestActionBuilder search = http("Search products")

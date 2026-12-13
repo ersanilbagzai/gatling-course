@@ -25,4 +25,7 @@ public final class Settings {
 
   // SHOPLITE_TOKEN environment variable : a ready-made access token for lecture 9.1. Never commit a token
   public static final String API_TOKEN = System.getenv().getOrDefault("SHOPLITE_TOKEN", "");
+
+  // -DrefreshBefore=60 : refresh a JWT when it has fewer seconds left than this (default 60, lecture 9.2)
+  public static final int REFRESH_BEFORE = Integer.getInteger("refreshBefore", 60);
 }
