@@ -1,0 +1,7 @@
+[
+  {"searchTerms": ["bag", "shirt"]},
+  {"searchTerms": ["shoe", "watch"]},
+  {"searchTerms": ["book", "bag"]},
+  {"searchTerms": ["shirt", "shoe"]},
+  {"searchTerms": ["watch", "book"]}
+]

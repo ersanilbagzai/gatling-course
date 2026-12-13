@@ -3,15 +3,35 @@ package shoplite;
 import static io.gatling.javaapi.core.CoreDsl.*;
 
 import io.gatling.javaapi.core.*;
+import shoplite.chains.WebShop;
+import shoplite.config.Settings;
+import shoplite.endpoints.WebEndpoints;
 
-/**
- * Lecture 10.6 exercise: record and refactor a two-item web checkout.
- * 1. Convert har/two-item-checkout.har into recorded/TwoItemCheckoutRecording with the Recorder.
- * 2. Rebuild that journey here from WebShop and WebEndpoints: no request_N names, no recorded
- *    _csrf, productId, cartId or username, think time as ranges, a loop instead of a repeated block.
- * 3. Done when -Dusers=5 gives 0 KO, Search page 10, Cart page 5 (3 table rows), Place order 5.
- */
+/** Lecture 10.6 solution: recorded/TwoItemCheckoutRecording, rebuilt from the suite's own parts. */
 public class TwoItemCheckoutSimulation extends Simulation {
 
-  // TODO: feeders, scenario, setUp
+  // Recorded: user0002 for everybody. Now: one account per virtual user, each row once
+  FeederBuilder<String> shoppers = csv("data/users.csv");
+
+  // Recorded: "bag" then "shirt". Now: a basket of two different terms per user
+  FeederBuilder<Object> baskets = jsonFile("data/baskets.json").random();
+
+  // The recorded search + add block appeared twice: now one loop over the basket
+  ScenarioBuilder twoItems = scenario("Two-item web checkout")
+      .feed(shoppers)
+      .exec(WebShop.login)
+      .pause(1, 3)
+      .feed(baskets)
+      .foreach("#{searchTerms}", "searchTerm").on(
+          exec(WebShop.addResultFor).pause(1, 3))
+      .exec(WebEndpoints.cartPage)
+      .exec(WebShop.placeOrder);
+
+  {
+    PopulationBuilder shoppersArrive =
+        twoItems.injectOpen(atOnceUsers(Math.min(Settings.USERS, shoppers.recordsCount())));
+    setUp(Settings.NO_PAUSES ? shoppersArrive.disablePauses() : shoppersArrive)
+        .protocols(Protocols.SHOPLITE)
+        .assertions(global().failedRequests().count().is(0L));
+  }
 }
