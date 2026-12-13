@@ -15,6 +15,10 @@
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+    <!-- Lecture 13.5: gRPC. grpc-java and protobuf versions match what gatling-grpc-java 3.16.1 brings -->
+    <grpc.version>1.85.1</grpc.version>
+    <protobuf.version>4.36.2</protobuf.version>
+    <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
   </properties>
 
   <dependencies>
@@ -30,6 +34,12 @@
       <version>3.16.1.1</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.5.252</version>
+      <scope>test</scope>
+    </dependency>
     <!-- Lecture 13.4: the GraphQL SDK, an add-on (free edition: 5 users, 5 minutes) -->
     <dependency>
       <groupId>io.gatling</groupId>
@@ -37,10 +47,11 @@
       <version>3.16.1.1</version>
       <scope>test</scope>
     </dependency>
+    <!-- Lecture 13.5: the gRPC plugin (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
     <dependency>
-      <groupId>com.h2database</groupId>
-      <artifactId>h2</artifactId>
-      <version>2.5.252</version>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-grpc-java</artifactId>
+      <version>3.16.1</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -58,6 +69,31 @@
       <plugin>
         <artifactId>maven-jar-plugin</artifactId>
         <version>${maven-jar-plugin.version}</version>
+      </plugin>
+      <!-- Lecture 13.5: turns src/test/protobuf/*.proto into Java classes before the tests compile -->
+      <plugin>
+        <groupId>io.github.ascopes</groupId>
+        <artifactId>protobuf-maven-plugin</artifactId>
+        <version>${protobuf-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>generate-test</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <protoc>${protobuf.version}</protoc>
+          <plugins>
+            <plugin kind="binary-maven">
+              <groupId>io.grpc</groupId>
+              <artifactId>protoc-gen-grpc-java</artifactId>
+              <version>${grpc.version}</version>
+              <!-- Avoid dependency on javax.annotation-api -->
+              <options>@generated=omit</options>
+            </plugin>
+          </plugins>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>io.gatling</groupId>
