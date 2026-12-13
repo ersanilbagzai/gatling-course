@@ -20,8 +20,8 @@ public class CheckoutGateSimulation extends Simulation {
       .group("Buy").on(Cart.addProduct, Checkout.placeOrder);
 
   {
-    // Our SLO load: 1.5 checkouts a second (Section 1), for 30 seconds
-    setUp(shopper.injectOpen(constantUsersPerSec(1.5).during(30)))
+    // Lecture 16.2: the load comes from GateParams (-Drate / GATE_RATE, -Dduration / GATE_DURATION)
+    setUp(shopper.injectOpen(constantUsersPerSec(GateParams.RATE).during(GateParams.DURATION)))
         .protocols(Protocols.SHOPLITE)
         .assertions(
             // Global: the whole run
@@ -34,6 +34,6 @@ public class CheckoutGateSimulation extends Simulation {
             // details: one group. Its time is the sum of its response times, without pauses
             details("Buy").responseTime().percentile(95.0).lt(1500),
             // Throughput: did we really send the load we planned? (about 6 requests per shopper)
-            global().requestsPerSec().gte(6.0));
+            global().requestsPerSec().gte(GateParams.RATE * 4));
   }
 }
