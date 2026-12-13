@@ -18,23 +18,42 @@ public class CorrelationSimulation extends Simulation {
           .formParam("password", "shoplite")
           .formParam("_csrf", "#{csrf}")
           .check(css("h1").is("Products")))
-      // 2.-5. Recorded journey: these values were copied from one browser session
-      .exec(http("Search shoes").get("/shop/products").queryParam("q", "shoe"))
+      // 2. Browse: search, take the first product id and a fresh token
+      .exec(http("Search shoes").get("/shop/products").queryParam("q", "shoe")
+          .check(
+              css("input[name=productId]", "value").saveAs("productId"),
+              css("input[name=_csrf]", "value").saveAs("csrf")))
+      // 3. Add to cart: Gatling follows the redirect to the cart page
       .exec(http("Add to cart").post("/shop/cart/add")
-          .formParam("productId", "5")
-          .formParam("_csrf", "#{csrf}"))
-      .exec(http("Checkout page").get("/shop/checkout"))
+          .formParam("productId", "#{productId}")
+          .formParam("_csrf", "#{csrf}")
+          .check(css("h1").is("Your cart"), css("#total").saveAs("cartTotal")))
+      // 4. Checkout page: the cart id and a fresh token are hidden in the form
+      .exec(http("Checkout page").get("/shop/checkout")
+          .check(
+              css("input[name=cartId]", "value").saveAs("cartId"),
+              css("input[name=_csrf]", "value").saveAs("csrf")))
+      // 5. Place the order, read the order id from the confirmation page
       .exec(http("Place order").post("/shop/checkout")
-          .formParam("cartId", "840cbcb7-bbd5-4b79-aed2-9ea097530d66")
+          .formParam("cartId", "#{cartId}")
           .formParam("fullName", "Test Shopper")
           .formParam("address", "1 Test Street")
-          .formParam("_csrf", "#{csrf}"))
+          .formParam("_csrf", "#{csrf}")
+          .check(css("#orderId").saveAs("orderId")))
       // 6. Prove it through the API: same order, same total
       .exec(http("API login").post("/api/auth/login")
           .body(StringBody("{\"username\":\"#{username}\",\"password\":\"shoplite\"}")).asJson()
           .check(jsonPath("$.accessToken").saveAs("token")))
-      .exec(http("Get order").get("/api/orders/ebeaa87c-9a1e-4299-a497-870f11f86d66")
-          .header("Authorization", "Bearer #{token}"));
+      .exec(http("Get order").get("/api/orders/#{orderId}")
+          .header("Authorization", "Bearer #{token}")
+          .check(jsonPath("$.status").is("PLACED"), jsonPath("$.total").isEL("#{cartTotal}")))
+      .exec(session -> {
+        System.out.println("productId=" + session.getString("productId")
+            + " cartId=" + session.getString("cartId")
+            + " orderId=" + session.getString("orderId")
+            + " total=" + session.getString("cartTotal"));
+        return session;
+      });
 
   {
     setUp(scn.injectOpen(atOnceUsers(1))).protocols(Protocols.SHOPLITE);
