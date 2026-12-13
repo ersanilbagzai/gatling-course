@@ -10,7 +10,7 @@ import shoplite.chains.Cart;
 import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 
-/** Lecture 13.7 (exercise starter): every shopper places an order. Tracking is still missing. */
+/** Lecture 13.7 (exercise solution): every shopper places an order, then follows it on SSE until SHIPPED. */
 public class OrderTrackingSimulation extends Simulation {
 
   // -Drate=2 : shoppers arriving per second (default 2)
@@ -30,13 +30,21 @@ public class OrderTrackingSimulation extends Simulation {
     System.out.println("after(): " + SetupTeardownSimulation.resetShopLite());
   }
 
-  // TODO 1: a check that waits for the event whose status is SHIPPED
+  // Wait for the event that says SHIPPED (PLACED and PAID come first)
+  SseMessageCheck shipped = sse.checkMessage("Shipped")
+      .matching(jsonPath("$.data.status").is("SHIPPED"))
+      .check(jsonPath("$.data.orderId").isEL("#{orderId}"));
 
   ScenarioBuilder tracker = scenario("Order tracker")
       .exec(Auth.login)
       .exitHereIfFailed()
-      .exec(Catalog.browse, Cart.addProduct, Checkout.placeOrder);
-      // TODO 2: open GET /api/orders/#{orderId}/events, wait for SHIPPED, then close the stream
+      .exec(Catalog.browse, Cart.addProduct, Checkout.placeOrder)
+      .exitHereIfFailed()
+      .exec(
+          sse("Track order").get("/api/orders/#{orderId}/events")
+              .header("Authorization", "Bearer #{token}")
+              .await(10).on(shipped),
+          sse("Close tracking").close());
 
   {
     setUp(tracker.injectOpen(constantUsersPerSec(RATE).during(DURATION)))
