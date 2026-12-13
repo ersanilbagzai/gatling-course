@@ -1,34 +1,38 @@
 package shoplite;
 
 import static io.gatling.javaapi.core.CoreDsl.*;
+import static io.gatling.javaapi.http.HttpDsl.*;
 
 import io.gatling.javaapi.core.*;
+import io.gatling.javaapi.http.HttpRequestActionBuilder;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.stream.IntStream;
 import shoplite.chains.Checkout;
 import shoplite.config.Settings;
 import shoplite.endpoints.ApiEndpoints;
 
-/**
- * Exercise 8.7: 1,000 unique shoppers.
- *
- * Today every shopper logs in as user0001 and buys product 1, so they all share one cart.
- *
- * TODO 1 (generate): build Settings.SHOPPERS records, one per shopper:
- *   username user0001, user0002 ... and a productId from 1 to 500. Each record is used once.
- * TODO 2 (feed): give each shopper its own record, in place of the shared one.
- * TODO 3 (prove it): after adding to cart, GET /api/cart must hold exactly 1 item.
- *
- * Run: ./mvnw gatling:test -Dgatling.simulationClass=shoplite.UniqueShoppersSimulation
- * Target: -Dshoppers=1000 (default 10)
- */
 public class UniqueShoppersSimulation extends Simulation {
 
+  // One record per shopper, used once: user0001 + product 1, user0002 + product 2 ...
+  Iterator<Map<String, Object>> accounts =
+      IntStream.rangeClosed(1, Settings.SHOPPERS)
+          .mapToObj(i -> Map.<String, Object>of(
+              "username", String.format("user%04d", i),
+              "productId", (i - 1) % 500 + 1))
+          .iterator();
+
+  // Reads #{token}. Exactly one item: nobody else is shopping on my account
+  HttpRequestActionBuilder myCart = http("My cart")
+      .get("/api/cart")
+      .header("Authorization", "Bearer #{token}")
+      .check(jsonPath("$.items[*]").count().is(1));
+
   ScenarioBuilder shoppers = scenario("Unique shoppers")
-      // TODO 1 and 2: replace this shared record with a feeder
-      .exec(session -> session.set("username", "user0001").set("productId", 1))
+      .feed(accounts)
       .exec(ApiEndpoints.login)
       .exitHereIfFailed()
-      // TODO 3: check the cart between these two steps
-      .exec(ApiEndpoints.addToCart, Checkout.placeOrder);
+      .exec(ApiEndpoints.addToCart, myCart, Checkout.placeOrder);
 
   {
     // About 10 shoppers per second: 10 shoppers take 1 s, 1,000 take 100 s
