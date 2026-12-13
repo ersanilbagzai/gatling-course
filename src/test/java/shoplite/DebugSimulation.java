@@ -29,10 +29,10 @@ public class DebugSimulation extends Simulation {
       .exec(http("Add to cart")
           .post("/api/cart/items")
           .header("Authorization", "Bearer #{token}")
-          .body(StringBody("{\"productld\":1,\"quantity\":1}")))
+          .body(StringBody("{\"productId\":1,\"quantity\":1}")))
       .exec(http("Product 1")
           .get("/api/products/1")
-          .check(jsonPath("$.name").is("Steel Shirt 2")));
+          .check(jsonPath("$.name").is("Steel Shirt 1")));
 
   {
     setUp(shop.injectOpen(atOnceUsers(users))).protocols(httpProtocol);
