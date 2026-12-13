@@ -13,4 +13,7 @@ public final class Settings {
 
   // -Dpassword=... : the seed password of every ShopLite account (default shoplite)
   public static final String PASSWORD = System.getProperty("password", "shoplite");
+
+  // -DnoPauses=true : switch every pause off, for a quick smoke run (default false)
+  public static final boolean NO_PAUSES = Boolean.getBoolean("noPauses");
 }
