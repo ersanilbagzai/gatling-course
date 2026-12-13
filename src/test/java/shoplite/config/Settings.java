@@ -58,4 +58,10 @@ public final class Settings {
 
   // -Dshape=spike : which shape lecture 11.3 runs: stairs or spike (default stairs)
   public static final String SHAPE = System.getProperty("shape", "stairs");
+
+  // -DmaxRps=10 : throttle, the ceiling in requests per second (default 10, lecture 11.4). Whole numbers only
+  public static final int MAX_RPS = Integer.getInteger("maxRps", 10);
+
+  // -Dworkers=5 : looping users that feed the throttle (default 5, lecture 11.4)
+  public static final int WORKERS = Integer.getInteger("workers", 5);
 }
