@@ -19,4 +19,10 @@ public final class Settings {
 
   // -DnoPauses=true : switch every pause off, for a quick smoke run (default false)
   public static final boolean NO_PAUSES = Boolean.getBoolean("noPauses");
+
+  // -DtestRun=nightly-42 : a label sent as X-Test-Run on every request of lecture 9.1 (default local)
+  public static final String TEST_RUN = System.getProperty("testRun", "local");
+
+  // SHOPLITE_TOKEN environment variable : a ready-made access token for lecture 9.1. Never commit a token
+  public static final String API_TOKEN = System.getenv().getOrDefault("SHOPLITE_TOKEN", "");
 }
