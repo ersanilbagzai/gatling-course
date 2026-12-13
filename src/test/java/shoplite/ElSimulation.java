@@ -18,15 +18,18 @@ public class ElSimulation extends Simulation {
           .check(
               jsonPath("$.content[*].id").ofInt().findAll().saveAs("ids"),
               jsonPath("$.content[0]").ofMap().saveAs("first")))
-      // Pasted from an old answer
-      .exec(http("First product").get("/api/products/${ids(0)}"))
+      // Index access: first, last, random
+      .exec(http("First product").get("/api/products/#{ids(0)}")
+          .check(jsonPath("$.name").isEL("#{first.name}")))
+      .exec(http("Last product").get("/api/products/#{ids(-1)}"))
+      .exec(http("Random product").get("/api/products/#{ids.random()}"))
       // Key access into a map
       .exec(http("Login").post("/api/auth/login")
           .body(StringBody("{\"username\":\"#{username}\",\"password\":\"shoplite\"}")).asJson()
           .check(jsonPath("$.accessToken").saveAs("token")))
       .exec(http("Add to cart").post("/api/cart/items")
           .header("Authorization", "Bearer #{token}")
-          .body(StringBody("{\"productId\":#{basket.productId},\"quantity\":#{basket.quantity}}")).asJson()
+          .body(StringBody("#{basket.jsonStringify()}")).asJson()
           .check(jsonPath("$.items[0].productId").isEL("#{basket.productId}")));
 
   {
