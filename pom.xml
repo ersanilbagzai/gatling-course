@@ -54,6 +54,26 @@
       <version>3.16.1</version>
       <scope>test</scope>
     </dependency>
+    <!-- Lecture 13.6: the ActiveMQ client, plus an in-memory broker for runs without Docker (JMS itself ships with gatling-charts-highcharts) -->
+    <dependency>
+      <groupId>org.apache.activemq</groupId>
+      <artifactId>activemq-broker</artifactId>
+      <version>6.4.0</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Lecture 13.6: the Kafka and MQTT plugins (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-kafka-java</artifactId>
+      <version>3.16.1.2</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-mqtt-java</artifactId>
+      <version>3.16.1</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
