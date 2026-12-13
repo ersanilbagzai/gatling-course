@@ -12,10 +12,23 @@ public class OptionalChecksSimulation extends Simulation {
       .exec(session -> session.set("username", "user0001"))
       // 1. A search that finds nothing: 200 with "content": []
       .exec(http("Search nothing").get("/api/products").queryParam("q", "zzzz")
-          .check(jsonPath("$.content[0].id").saveAs("productId")))
+          .check(
+              jsonPath("$.content").exists(),
+              jsonPath("$.content[*].id").count().is(0),
+              jsonPath("$.content[0].id").optional().saveAs("productId")))
+      .exec(session -> {
+        System.out.println("productId on the notepad? " + session.contains("productId"));
+        return session;
+      })
       // 2. Two answers are both fine: 200 or 404
-      .exec(http("Product 1").get("/api/products/1"))
-      .exec(http("Product 600").get("/api/products/600"))
+      .exec(http("Product 1").get("/api/products/1")
+          .check(status().in(200, 404))
+          .checkIf((response, session) -> response.status().code() == 200)
+          .then(jsonPath("$.name").saveAs("name1")))
+      .exec(http("Product 600").get("/api/products/600")
+          .check(status().in(200, 404))
+          .checkIf((response, session) -> response.status().code() == 200)
+          .then(jsonPath("$.name").saveAs("name600")))
       // 3. Several saved values, checked together
       .exec(http("Login").post("/api/auth/login")
           .body(StringBody("{\"username\":\"#{username}\",\"password\":\"shoplite\"}")).asJson()
@@ -27,7 +40,15 @@ public class OptionalChecksSimulation extends Simulation {
       .exec(http("Checkout").post("/api/checkout")
           .header("Authorization", "Bearer #{token}")
           .body(StringBody("{\"cartId\":\"#{cartId}\"}")).asJson()
-          .check(status().is(201), jsonPath("$.total").saveAs("orderTotal")));
+          .check(status().in(200, 201), jsonPath("$.total").saveAs("orderTotal"))
+          .postCheck(session -> {
+            String cart = session.getString("cartTotal");
+            String order = session.getString("orderTotal");
+            if (!order.equals(cart)) {
+              throw new IllegalStateException("order total " + order + " is not the cart total " + cart);
+            }
+            return session;
+          }));
 
   {
     setUp(scn.injectOpen(atOnceUsers(1))).protocols(Protocols.SHOPLITE);
