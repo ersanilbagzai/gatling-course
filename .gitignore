@@ -4,3 +4,7 @@
 *.p12
 # Lecture 15.6: saved Gatling reports (keep them as CI artifacts or on a shared drive, not in git)
 /baselines/
+# Lecture 18.2: JMeter, k6 and upgrade-lab results stay on your machine
+/migration/jmeter/out/
+/migration/k6/out/
+/migration/upgrade-lab/target/
