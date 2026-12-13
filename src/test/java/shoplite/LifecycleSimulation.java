@@ -12,16 +12,15 @@ public class LifecycleSimulation extends Simulation {
     return String.format("user%04d", ThreadLocalRandom.current().nextInt(1, 2001));
   }
 
-  // Build time: this line runs once, when Gatling creates the simulation
-  String username = randomUser();
-
   ScenarioBuilder scn = scenario("Lifecycle")
+      // Run time: this lambda runs once for EVERY virtual user
+      .exec(session -> session.set("username", randomUser()))
       .exec(session -> {
-        System.out.println("user " + session.userId() + " logs in as " + username);
+        System.out.println("user " + session.userId() + " logs in as " + session.getString("username"));
         return session;
       })
       .exec(http("API login").post("/api/auth/login")
-          .body(StringBody("{\"username\":\"" + username + "\",\"password\":\"shoplite\"}")).asJson());
+          .body(StringBody("{\"username\":\"#{username}\",\"password\":\"shoplite\"}")).asJson());
 
   {
     System.out.println("Building LifecycleSimulation");
