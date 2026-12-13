@@ -1,0 +1,19 @@
+# Lecture 16.6: the course's Gatling project in a container, ready to run any simulation.
+# Build (from the repo root): docker build -f docker/Dockerfile.gatling -t shoplite-gatling:1.0 .
+# Run:  docker run --rm -e SHOPLITE_URL=http://host.docker.internal:8080 shoplite-gatling:1.0
+FROM eclipse-temurin:25.0.5.1_2-jdk
+
+WORKDIR /course
+
+# 1. The Maven wrapper and the pom first. This layer, with every download, stays cached until pom.xml changes
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
+RUN ./mvnw -B -q dependency:resolve dependency:resolve-plugins
+
+# 2. Then the simulations. Compile them now, so a run starts straight away
+COPY src src
+RUN ./mvnw -B -q test-compile
+
+# Every argument you give to "docker run" replaces CMD and is added after "gatling:test"
+ENTRYPOINT ["./mvnw", "-B", "gatling:test"]
+CMD ["-Dgatling.simulationClass=shoplite.ci.CheckoutGateSimulation", "-Dgatling.conf.file=gatling-ci.conf"]
