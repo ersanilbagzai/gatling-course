@@ -6,7 +6,7 @@ import static io.gatling.javaapi.http.HttpDsl.*;
 import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 
-// Exercise 3.5: something in this simulation is broken. Find it using the logs only.
+// Exercise 3.5 solution: Bearer prefix on line 26, productId on line 27.
 public class BrokenSimulation extends Simulation {
 
   int users = Integer.getInteger("users", 1);
@@ -23,8 +23,8 @@ public class BrokenSimulation extends Simulation {
           .check(jsonPath("$.accessToken").saveAs("token")))
       .exec(http("Add to cart")
           .post("/api/cart/items")
-          .header("Authorization", "#{token}")
-          .body(StringBody("{\"productID\":1,\"quantity\":1}")))
+          .header("Authorization", "Bearer #{token}")
+          .body(StringBody("{\"productId\":1,\"quantity\":1}")))
       .exec(http("Product 1")
           .get("/api/products/1"));
 
