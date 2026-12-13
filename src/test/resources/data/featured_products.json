@@ -1,0 +1,7 @@
+[
+  { "productId": 1, "expectedName": "Steel Shirt 1" },
+  { "productId": 2, "expectedName": "Urban Bag 2" },
+  { "productId": 3, "expectedName": "Steel Watche 3" },
+  { "productId": 4, "expectedName": "Urban Book 4" },
+  { "productId": 5, "expectedName": "Linen Shoe 5" }
+]
