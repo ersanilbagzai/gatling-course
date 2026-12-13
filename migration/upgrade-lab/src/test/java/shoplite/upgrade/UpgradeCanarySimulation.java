@@ -7,7 +7,7 @@ import static io.gatling.javaapi.jdbc.JdbcDsl.*;
 import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 
-/** Lecture 18.4: a canary that touches four things the 3.15 and 3.16.1 release notes change. */
+/** Lecture 18.4: the canary after the upgrade to 3.16.1: four changes, each one from the upgrade guide or release notes. */
 public class UpgradeCanarySimulation extends Simulation {
 
   HttpProtocolBuilder httpProtocol = http
@@ -22,8 +22,8 @@ public class UpgradeCanarySimulation extends Simulation {
       DB_URL, "sa", "",
       "SELECT username AS \"username\" FROM app_user WHERE id > 1000 ORDER BY id");
 
-  // Canary 2 (3.14 to 3.15 upgrade guide): forcing a feeder's loading mode with eager()
-  FeederBuilder<String> terms = csv("data/terms.csv").eager().random();
+  // Canary 2 (3.14 to 3.15 upgrade guide): eager() and batch() are gone. Gatling picks the loading mode itself
+  FeederBuilder<String> terms = csv("data/terms.csv").random();
 
   ScenarioBuilder shoppers = scenario("Upgrade canary")
       .feed(accounts)
@@ -38,17 +38,13 @@ public class UpgradeCanarySimulation extends Simulation {
           .check(jsonPath("$.content[0].id").saveAs("productId")))
       .exec(http("Product details")
           .get("/api/products/#{productId}")
-          // Canary 3 (3.16.1 notes): validate, deprecated in favour of verify
-          .check(jsonPath("$.price").ofDouble().validate("price is positive", (price, session) -> {
-            if (price <= 0) {
-              throw new IllegalStateException("price is " + price);
-            }
-            return price;
-          })))
-      // Canary 4 (3.16.1 notes): loop bounds. The shopper buys while the budget lasts,
-      // and each turn of the loop lowers the budget that bounds the loop
+          // Canary 3 (3.16.1 notes): verify replaces the deprecated validate. Return an error message, or null when OK
+          .check(jsonPath("$.price").ofDouble().verify("price is positive",
+              (price, session) -> price == null || price <= 0 ? "price is " + price : null)))
+      // Canary 4 (3.16.1 notes): repeat now reads its bound once. "While the budget lasts" is a condition,
+      // checked before every turn, so say it with asLongAs
       .exec(session -> session.set("budget", 3))
-      .repeat(session -> session.getInt("budget"), "i").on(
+      .asLongAs(session -> session.getInt("budget") > 0).on(
           exec(http("Add to cart")
               .post("/api/cart/items")
               .header("Authorization", "Bearer #{token}")

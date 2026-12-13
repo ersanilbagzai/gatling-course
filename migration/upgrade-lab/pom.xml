@@ -11,9 +11,9 @@
   <properties>
     <maven.compiler.release>11</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- The last 3.14 release, and the plugin that was current before 3.15 came out -->
-    <gatling.version>3.14.9</gatling.version>
-    <gatling-maven-plugin.version>4.20.16</gatling-maven-plugin.version>
+    <!-- Lecture 18.4: upgraded from 3.14.9 and plugin 4.20.16 -->
+    <gatling.version>3.16.1</gatling.version>
+    <gatling-maven-plugin.version>4.22.3</gatling-maven-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
@@ -24,6 +24,13 @@
       <groupId>io.gatling.highcharts</groupId>
       <artifactId>gatling-charts-highcharts</artifactId>
       <version>${gatling.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Gatling 3.16.1 moved jdbcFeeder out of the bundle into its own module -->
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-jdbc-java</artifactId>
+      <version>3.16.1.1</version>
       <scope>test</scope>
     </dependency>
     <!-- The JDBC driver for the H2 database the jdbcFeeder reads -->
