@@ -23,6 +23,7 @@ public class HttpDslSimulation extends Simulation {
       .exec(http("Create product")
           .post("/api/products")
           .header("Authorization", "Bearer #{token}")
+          .header("X-Request-Id", "#{randomUuid()}")
           .body(ElFileBody("bodies/product.json")).asJson()
           .check(status().is(201), jsonPath("$.id").saveAs("productId")));
 

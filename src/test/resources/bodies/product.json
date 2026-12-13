@@ -1,7 +1,7 @@
 {
-  "name": "Course Mug",
+  "name": "Course Mug #{randomInt(1000,9999)}",
   "category": "Mugs",
   "price": 9.99,
   "stock": 10,
-  "description": "Created by #{username}"
+  "description": "Created by #{username} at #{currentTimeMillis()}"
 }
