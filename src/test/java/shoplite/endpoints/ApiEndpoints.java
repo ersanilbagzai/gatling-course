@@ -32,10 +32,13 @@ public final class ApiEndpoints {
           jsonPath("$.content[*].id").findAll().saveAs("productIds"),
           jsonPath("$.last").ofBoolean().saveAs("lastPage"));
 
-  // Reads #{productId}. Saves productName
+  // Reads #{productId}. Saves productName, category and price
   public static final HttpRequestActionBuilder product = http("Product details")
       .get("/api/products/#{productId}")
-      .check(jsonPath("$.name").saveAs("productName"));
+      .check(
+          jsonPath("$.name").saveAs("productName"),
+          jsonPath("$.category").saveAs("category"),
+          jsonPath("$.price").ofDouble().saveAs("price"));
 
   // Reads #{token} and #{productId}. Saves cartId
   public static final HttpRequestActionBuilder addToCart = http("Add to cart")
