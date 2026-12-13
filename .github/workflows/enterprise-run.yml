@@ -1,0 +1,60 @@
+# Lecture 17.5: deploy the simulation to Gatling Enterprise, run it there, and fail the job when it fails.
+# Needs a repository secret GATLING_ENTERPRISE_API_TOKEN (permission: Configure)
+# and a repository variable GATLING_SIMULATION_ID (the test's ID, copied from Gatling Enterprise).
+name: Gatling Enterprise run
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every weekday at 02:00 UTC: the nightly tier from lecture 16.5. Each run costs credits
+    - cron: "0 2 * * 1-5"
+
+# A new run cancels a run of this workflow that is still going on the same branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Read by the Gatling Maven plugin and by gatling/enterprise-action
+  GATLING_ENTERPRISE_API_TOKEN: ${{ secrets.GATLING_ENTERPRISE_API_TOKEN }}
+  SIMULATION_ID: ${{ vars.GATLING_SIMULATION_ID }}
+
+jobs:
+  enterprise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the Gatling project
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      # Build the package, upload it, and update the test from .gatling/package.conf.
+      # validateSimulationId, as in the Gatling docs sample: check the deploy covers the test we start next
+      - name: Deploy to Gatling Enterprise
+        run: ./mvnw -B gatling:enterpriseDeploy -Dgatling.enterprise.validateSimulationId="$SIMULATION_ID"
+
+      # Start the test, print a summary every few seconds, wait for the end,
+      # and fail this step if the run fails (failed assertions included)
+      - name: Run on Gatling Enterprise
+        id: enterprise
+        uses: gatling/enterprise-action@v1
+        with:
+          simulation_id: ${{ env.SIMULATION_ID }}
+          title: GitHub run ${{ github.run_number }}
+          description: Commit ${{ github.sha }} on ${{ github.ref_name }}
+
+      - name: Link the report
+        if: ${{ !cancelled() && steps.enterprise.outputs.reports_url != '' }}
+        env:
+          REPORTS_URL: ${{ steps.enterprise.outputs.reports_url }}
+          RUN_STATUS: ${{ steps.enterprise.outputs.run_status_name }}
+        run: echo "Gatling Enterprise run $RUN_STATUS - [open the report]($REPORTS_URL)" >> "$GITHUB_STEP_SUMMARY"
