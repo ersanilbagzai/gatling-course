@@ -22,6 +22,16 @@ public final class ApiEndpoints {
       .get("/api/products").queryParam("q", Settings.SEARCH_TERM)
       .check(jsonPath("$.content[0].id").saveAs("productId"));
 
+  // Reads #{page}. Saves productIds (every id on that page) and lastPage
+  public static final HttpRequestActionBuilder searchResults = http("Search results")
+      .get("/api/products")
+      .queryParam("q", Settings.SEARCH_TERM)
+      .queryParam("size", 5)
+      .queryParam("page", "#{page}")
+      .check(
+          jsonPath("$.content[*].id").findAll().saveAs("productIds"),
+          jsonPath("$.last").ofBoolean().saveAs("lastPage"));
+
   // Reads #{productId}. Saves productName
   public static final HttpRequestActionBuilder product = http("Product details")
       .get("/api/products/#{productId}")
