@@ -1,18 +1,55 @@
-Gatling plugin for Maven - Java demo project
-============================================
+# ShopLite Gatling course project
 
-A simple showcase of a Maven project using the Gatling plugin for Maven. Refer to the plugin documentation
-[on the Gatling website](https://docs.gatling.io/reference/integrations/build-tools/maven-plugin/) for usage.
+The load-test project for the Gatling full course. It starts as a copy of
+Gatling's official Java Maven demo
+(`gatling/gatling-maven-plugin-demo-java`, commit `86b2a92`) and grows one
+lecture at a time. Every simulation targets ShopLite, the course's own demo
+app, on `http://localhost:8080`.
 
-This project is written in Java, others are available for [Kotlin](https://github.com/gatling/gatling-maven-plugin-demo-kotlin)
-and [Scala](https://github.com/gatling/gatling-maven-plugin-demo-scala).
+- Gatling 3.16.1, Java SDK
+- gatling-maven-plugin 4.22.3
+- Maven 3.10.2 through the wrapper (`./mvnw`), no Maven install needed
+- Any JDK from 11 to 25
 
-It includes:
+## Check your setup
 
-* [Maven Wrapper](https://maven.apache.org/wrapper/), so that you can immediately run Maven with `./mvnw` without having
-  to install it on your computer
-* minimal `pom.xml`
-* latest version of `io.gatling:gatling-maven-plugin` applied
-* sample [Simulation](https://docs.gatling.io/reference/glossary/#simulation) class,
-  demonstrating sufficient Gatling functionality
-* proper source file layout
+```bash
+./mvnw -v
+```
+
+Read the `Java version` line: it must be 11 or newer.
+
+## Run a simulation
+
+Start ShopLite first (lecture 0.4), then check that it is really ShopLite
+on port 8080:
+
+```bash
+curl -s localhost:8080/actuator/health
+```
+
+Run one simulation by name:
+
+```bash
+./mvnw gatling:test -Dgatling.simulationClass=shoplite.FirstSimulation
+```
+
+Without `-Dgatling.simulationClass`, the plugin asks you to pick a
+simulation when there is more than one. In CI (`-B` or `CI=true`) it fails
+instead. Reports go to `target/gatling/<simulation>-<timestamp>/index.html`.
+
+## Checkpoints
+
+Each lecture has a start and an end tag. Start your own branch from the
+lecture you are on:
+
+```bash
+git switch -c my-s02-03 s02-03-start
+```
+
+| Tag | State |
+|---|---|
+| `s02-02-start` | The official demo, unchanged |
+| `s02-02-end`, `s02-03-start` | Renamed to `io.shoplite:shoplite-gatling-course`; `example/`, `.gatling/` and `.github/` removed; no simulation yet |
+| `s02-03-end` … `s02-07-start` | `shoplite.FirstSimulation` (one GET, one user) |
+| `s02-07-end`, `s02-end` | Adds `shoplite.ThreeEndpointsSimulation` (the 2.7 exercise solution) |

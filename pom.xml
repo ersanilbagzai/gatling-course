@@ -3,8 +3,8 @@
 
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>io.gatling.demo</groupId>
-  <artifactId>gatling-maven-plugin-demo-java</artifactId>
+  <groupId>io.shoplite</groupId>
+  <artifactId>shoplite-gatling-course</artifactId>
   <version>1.0.0-SNAPSHOT</version>
 
   <properties>
