@@ -9,14 +9,7 @@ import java.time.Duration;
 public class SessionFunctionsSimulation extends Simulation {
 
   // Think time between two product pages: "wait 1 second"
-  ChainBuilder think = exec(session -> {
-    try {
-      Thread.sleep(1000);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    }
-    return session;
-  });
+  ChainBuilder think = pause(1);
 
   ScenarioBuilder scn = scenario("Session functions")
       // 1. A function that returns a new session: user 1 views product 1, and so on
