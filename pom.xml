@@ -30,6 +30,13 @@
       <version>3.16.1.1</version>
       <scope>test</scope>
     </dependency>
+    <!-- Lecture 13.4: the GraphQL SDK, an add-on (free edition: 5 users, 5 minutes) -->
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-graphql-java</artifactId>
+      <version>3.16.1.1</version>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
