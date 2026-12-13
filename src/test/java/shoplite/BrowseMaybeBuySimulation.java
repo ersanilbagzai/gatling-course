@@ -10,30 +10,30 @@ import shoplite.chains.Checkout;
 import shoplite.config.Settings;
 import shoplite.endpoints.ApiEndpoints;
 
-/**
- * Exercise 7.5: browse, then maybe buy.
- *
- * TODO 1 (browse): set "page" to 0, call ApiEndpoints.searchResults, then open every
- *   product it saved in #{productIds} with a foreach, thinking 1 to 2 s on each.
- * TODO 2 (buy): Catalog.openDeal is flaky (about 1 click in 3 is a 404). Give it up to
- *   3 tries, 1 s apart. If it still fails, the user leaves. Then add to cart and check out.
- * TODO 3 (maybe): only 30% of shoppers run the buy chain. The other 70% just leave.
- *
- * Run: ./mvnw gatling:test -Dgatling.simulationClass=shoplite.BrowseMaybeBuySimulation -Dusers=10
- */
 public class BrowseMaybeBuySimulation extends Simulation {
 
-  // TODO 1: browse
-  ChainBuilder browse = exec(session -> session.set("page", 0));
+  // Browse: read the first page of results, open each product, think 1 to 2 s on each
+  ChainBuilder browse =
+      exec(session -> session.set("page", 0))
+          .exec(ApiEndpoints.searchResults)
+          .foreach("#{productIds}", "productId").on(
+              exec(ApiEndpoints.product).pause(1, 2));
 
-  // TODO 2: buy (Catalog.openDeal with retries, then Cart.addProduct and Checkout.placeOrder)
-  ChainBuilder buy = exec(Cart.addProduct, Checkout.placeOrder);
+  // Buy: open a deal (the flaky step, up to 3 tries), then cart and checkout
+  ChainBuilder buy =
+      tryMax(3, "attempt").on(
+              doIf(session -> session.getInt("attempt") > 0).then(pause(1)),
+              Catalog.openDeal)
+          .exitHereIfFailed()
+          .exec(Cart.addProduct, Checkout.placeOrder);
 
   ScenarioBuilder shopper = scenario("Browse then maybe buy")
       .exec(Auth.login)
       .exitHereIfFailed()
-      .exec(browse);
-      // TODO 3: 30% of shoppers run the buy chain
+      .exec(browse)
+      // 30% of shoppers buy. The other 70% match no branch and simply leave
+      .randomSwitch().on(
+          percent(30.0).then(buy));
 
   {
     setUp(shopper.injectOpen(atOnceUsers(Settings.USERS))).protocols(Protocols.SHOPLITE);
