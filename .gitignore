@@ -2,3 +2,5 @@
 /.mvn/wrapper/*.jar
 # Lecture 9.5: keys made by mtls/make-certs.sh stay on your machine
 *.p12
+# Lecture 15.6: saved Gatling reports (keep them as CI artifacts or on a shared drive, not in git)
+/baselines/
