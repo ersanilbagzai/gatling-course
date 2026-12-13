@@ -1,0 +1,80 @@
+# Lecture 16.3: the checkout quality gate in GitHub Actions.
+# It starts ShopLite inside the job, runs CheckoutGateSimulation against it,
+# keeps the HTML report, and goes red when an assertion is false.
+name: Performance gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rate:
+        description: Checkout shoppers arriving per second
+        default: "1.5"
+      duration:
+        description: Seconds of load
+        default: "30"
+      slow_search_ms:
+        description: Extra milliseconds on every ShopLite search (0 = healthy, 1000 = break the contract)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Read by GateParams and Protocols (lecture 16.2). A pull request has no inputs, so the defaults apply
+      GATE_RATE: ${{ inputs.rate || '1.5' }}
+      GATE_DURATION: ${{ inputs.duration || '30' }}
+      SLOW_SEARCH_MS: ${{ inputs.slow_search_ms || '0' }}
+      SHOPLITE_URL: http://localhost:8080
+    steps:
+      - name: Check out the Gatling project
+        uses: actions/checkout@v7
+
+      - name: Check out ShopLite
+        uses: actions/checkout@v7
+        with:
+          # A repository variable, for example your-account/shoplite (Settings > Secrets and variables > Actions > Variables)
+          repository: ${{ vars.SHOPLITE_REPOSITORY }}
+          path: shoplite
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build and start ShopLite
+        working-directory: shoplite
+        run: |
+          ./mvnw -B -q package -DskipTests
+          nohup java -jar target/shoplite-1.0.0.jar --shoplite.bottleneck.slow-search-ms="$SLOW_SEARCH_MS" > shoplite.log 2>&1 &
+
+      - name: Wait for ShopLite
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf "$SHOPLITE_URL/actuator/health" | grep -q '"UP"' && exit 0
+            sleep 2
+          done
+          echo "ShopLite did not start"; cat shoplite/shoplite.log; exit 1
+
+      - name: Run the quality gate
+        run: >
+          ./mvnw -B gatling:test
+          -Dgatling.simulationClass=shoplite.ci.CheckoutGateSimulation
+          -Dgatling.conf.file=gatling-ci.conf
+          -Dgatling.runDescription="GitHub run $GITHUB_RUN_NUMBER, commit ${GITHUB_SHA::7}, $GATE_RATE/s for $GATE_DURATION s, slow search $SLOW_SEARCH_MS ms"
+
+      - name: Keep the Gatling report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: gatling-report-${{ github.run_number }}
+          path: |
+            target/gatling/
+            shoplite/shoplite.log
+          retention-days: 14
