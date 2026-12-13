@@ -9,7 +9,11 @@ public class HttpDslSimulation extends Simulation {
 
   // What one virtual user does (it grows in lectures 4.2 to 4.4)
   ScenarioBuilder scn = scenario("HTTP DSL")
-      .exec(http("Search shoes").get("/api/products?q=shoe"))
+      .exec(http("Search shoes")
+          .get("/api/products")
+          .queryParam("q", "shoe")
+          .queryParam("size", 5)
+          .header("X-Request-Source", "Gatling-Course"))
       .exec(http("Product 1").get("/api/products/1"));
 
   {
