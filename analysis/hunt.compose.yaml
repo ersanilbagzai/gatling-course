@@ -1,0 +1,25 @@
+# Lecture 15.5: switches ShopLite's three seeded problems on or off without editing ShopLite.
+# It adds to ShopLite's own compose.yaml. Run it from this repo, with SHOPLITE set to your ShopLite folder:
+#   docker compose -f $SHOPLITE/compose.yaml -f analysis/hunt.compose.yaml up -d --build
+# Every problem is ON unless you switch it off in the shell, for example:
+#   POOL_SIZE=10 docker compose -f $SHOPLITE/compose.yaml -f analysis/hunt.compose.yaml up -d app
+services:
+  app:
+    environment:
+      # Undersized database connection pool (healthy: 10)
+      SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: ${POOL_SIZE:-2}
+      # Product search loads each product's reviews with its own query (healthy: false)
+      SHOPLITE_BOTTLENECK_NPLUSONE: ${N_PLUS_ONE:-true}
+      # Megabytes of short-lived garbage per checkout (healthy: 0)
+      SHOPLITE_BOTTLENECK_GCPRESSUREMB: ${GC_MB:-32}
+      # A small heap, like a 512 MB container, so garbage shows up quickly
+      JAVA_TOOL_OPTIONS: -Xmx256m
+
+  # Puts the database 2 ms away, like a managed database in another zone.
+  # On one laptop it is about 0.1 ms away, which hides problems that cost one round trip each
+  db-latency:
+    image: nicolaka/netshoot:v0.14
+    network_mode: service:db
+    cap_add:
+      - NET_ADMIN
+    command: ["sh", "-c", "tc qdisc replace dev eth0 root netem delay ${DB_DELAY:-2ms} && sleep infinity"]
