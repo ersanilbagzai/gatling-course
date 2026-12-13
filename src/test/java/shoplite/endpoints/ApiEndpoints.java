@@ -1,0 +1,49 @@
+package shoplite.endpoints;
+
+import static io.gatling.javaapi.core.CoreDsl.*;
+import static io.gatling.javaapi.http.HttpDsl.*;
+
+import io.gatling.javaapi.http.HttpRequestActionBuilder;
+import shoplite.config.Settings;
+
+/** One field per ShopLite API call: the request, its checks, and what it saves. */
+public final class ApiEndpoints {
+
+  private ApiEndpoints() {}
+
+  // Reads #{username}. Saves token
+  public static final HttpRequestActionBuilder login = http("API login")
+      .post("/api/auth/login")
+      .body(StringBody("{\"username\":\"#{username}\",\"password\":\"" + Settings.PASSWORD + "\"}")).asJson()
+      .check(jsonPath("$.accessToken").saveAs("token"));
+
+  // Saves productId (the first result)
+  public static final HttpRequestActionBuilder search = http("Search products")
+      .get("/api/products").queryParam("q", Settings.SEARCH_TERM)
+      .check(jsonPath("$.content[0].id").saveAs("productId"));
+
+  // Reads #{productId}. Saves productName
+  public static final HttpRequestActionBuilder product = http("Product details")
+      .get("/api/products/#{productId}")
+      .check(jsonPath("$.name").saveAs("productName"));
+
+  // Reads #{token} and #{productId}. Saves cartId
+  public static final HttpRequestActionBuilder addToCart = http("Add to cart")
+      .post("/api/cart/items")
+      .header("Authorization", "Bearer #{token}")
+      .body(StringBody("{\"productId\":#{productId},\"quantity\":1}")).asJson()
+      .check(jsonPath("$.cartId").saveAs("cartId"));
+
+  // Reads #{token} and #{cartId}. Saves orderId
+  public static final HttpRequestActionBuilder checkout = http("Checkout")
+      .post("/api/checkout")
+      .header("Authorization", "Bearer #{token}")
+      .body(StringBody("{\"cartId\":\"#{cartId}\"}")).asJson()
+      .check(status().is(201), jsonPath("$.orderId").saveAs("orderId"));
+
+  // Reads #{token} and #{orderId}
+  public static final HttpRequestActionBuilder getOrder = http("Get order")
+      .get("/api/orders/#{orderId}")
+      .header("Authorization", "Bearer #{token}")
+      .check(jsonPath("$.status").is("PLACED"));
+}
