@@ -37,4 +37,10 @@ public final class Settings {
 
   // -DrampSeconds=20 : how long a ramp lasts, in seconds (default 20, lecture 11.1)
   public static final int RAMP_SECONDS = Integer.getInteger("rampSeconds", 20);
+
+  // -Dconcurrent=10 : closed model, how many users are inside at any instant (default 10, lecture 11.2)
+  public static final int CONCURRENT = Integer.getInteger("concurrent", 10);
+
+  // -DholdSeconds=20 : how long the load holds at its level, in seconds (default 20, lectures 11.2 and 11.4)
+  public static final int HOLD_SECONDS = Integer.getInteger("holdSeconds", 20);
 }
