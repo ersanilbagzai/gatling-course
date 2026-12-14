@@ -1,0 +1,3 @@
+# Appendix B: npm packages and Gatling output stay on your machine
+node_modules/
+target/
