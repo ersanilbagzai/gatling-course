@@ -12,6 +12,8 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "first": "tsc --noEmit && gatling run --typescript --simulation firstSimulation"
+    "first": "tsc --noEmit && gatling run --typescript --simulation firstSimulation",
+    "gate": "tsc --noEmit && gatling run --typescript --non-interactive --simulation checkoutGate",
+    "recorder": "gatling recorder --typescript"
   }
 }

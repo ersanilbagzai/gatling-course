@@ -1,0 +1,91 @@
+# Appendix B.3: the checkout quality gate of lecture 16.3, run with the TypeScript SDK.
+# It starts ShopLite inside the job, runs appendix/js/src/checkoutGate.gatling.ts against it,
+# keeps the HTML report, and goes red when an assertion is false ("npx gatling run" exits with code 1).
+name: Performance gate (TypeScript)
+
+on:
+  pull_request:
+    paths:
+      - "appendix/js/**"
+  workflow_dispatch:
+    inputs:
+      rate:
+        description: Checkout shoppers arriving per second
+        default: "1.5"
+      duration:
+        description: Seconds of load
+        default: "30"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: appendix/js
+    env:
+      # Read by checkoutGate.gatling.ts and config.ts. A pull request has no inputs, so the defaults apply
+      GATE_RATE: ${{ inputs.rate || '1.5' }}
+      GATE_DURATION: ${{ inputs.duration || '30' }}
+      SHOPLITE_URL: http://localhost:8080
+    steps:
+      - name: Check out the Gatling project
+        uses: actions/checkout@v7
+
+      - name: Check out ShopLite
+        uses: actions/checkout@v7
+        with:
+          # A repository variable, for example your-account/shoplite (Settings > Secrets and variables > Actions > Variables)
+          repository: ${{ vars.SHOPLITE_REPOSITORY }}
+          path: shoplite
+
+      - name: Set up JDK 25 for ShopLite (the Gatling JS bundle brings its own GraalVM)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Set up Node.js LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: appendix/js/package-lock.json
+
+      - name: Cache the Gatling JS bundle (about 200 MB, downloaded on the first run)
+        uses: actions/cache@v6
+        with:
+          path: ~/.gatling
+          key: gatling-js-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('appendix/js/package-lock.json') }}
+
+      - name: Build and start ShopLite
+        working-directory: shoplite
+        run: |
+          ./mvnw -B -q package -DskipTests
+          nohup java -jar target/shoplite-1.0.0.jar > shoplite.log 2>&1 &
+
+      - name: Wait for ShopLite
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf "$SHOPLITE_URL/actuator/health" | grep -q '"UP"' && exit 0
+            sleep 2
+          done
+          echo "ShopLite did not start"; cat ../../shoplite/shoplite.log; exit 1
+
+      - name: Install the npm packages (exact versions from package-lock.json)
+        run: npm ci
+
+      - name: Type-check, then run the quality gate
+        run: npm run gate
+
+      - name: Keep the Gatling report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: gatling-js-report-${{ github.run_number }}
+          path: appendix/js/target/gatling/
+          retention-days: 14
