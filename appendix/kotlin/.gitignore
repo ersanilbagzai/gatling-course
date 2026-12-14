@@ -1,0 +1,3 @@
+# Appendix A: Maven output and the downloaded wrapper jar stay on your machine
+/target
+/.mvn/wrapper/*.jar
