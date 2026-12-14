@@ -1,0 +1,89 @@
+# Capstone (lecture 19.5): the Black Friday test, every night on main.
+# It runs ShopLite as one production-sized pod (capstone/staging.compose.yaml), sends 5x the
+# normal peak for 50 s, keeps the report, and goes red when the brief's target is missed.
+# It tests the pod size planned for Black Friday (1 CPU, lecture 19.4); run it by hand with
+# app_cpus 0.5 to see today's pods fail. It does not block pull requests (lecture 16.5):
+# a red night opens an investigation.
+name: Capstone nightly
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # every night at 02:00 UTC
+  workflow_dispatch:
+    inputs:
+      multiplier:
+        description: Times normal peak traffic (5 = Black Friday)
+        default: "5"
+      app_cpus:
+        description: CPU limit of the ShopLite pod (Black Friday plan 1.0; production today 0.5)
+        default: "1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  black-friday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MULTIPLIER: ${{ inputs.multiplier || '5' }}
+      APP_CPUS: ${{ inputs.app_cpus || '1.0' }}
+      SHOPLITE: ${{ github.workspace }}/shoplite
+      SHOPLITE_URL: http://localhost:8080
+    steps:
+      - name: Check out the Gatling project
+        uses: actions/checkout@v7
+
+      - name: Check out ShopLite
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ vars.SHOPLITE_REPOSITORY }}
+          path: shoplite
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build ShopLite and start it as one pod
+        run: |
+          (cd shoplite && ./mvnw -B -q package -DskipTests)
+          docker compose -f capstone/staging.compose.yaml up -d
+
+      - name: Wait until the last test account can log in
+        run: |
+          for i in $(seq 1 120); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
+              -d '{"username":"user2000","password":"shoplite"}' "$SHOPLITE_URL/api/auth/login")
+            [ "$code" = "200" ] && exit 0
+            sleep 2
+          done
+          docker compose -f capstone/staging.compose.yaml logs app; exit 1
+
+      - name: Warm up, then the Black Friday load
+        # shell: bash adds pipefail, so a red Gatling run stays red through tee
+        shell: bash
+        run: |
+          ./mvnw -B gatling:test -Dgatling.simulationClass=shoplite.capstone.BlackFridaySimulation \
+            -Dprofile=smoke -Dduration=20 -Dgatling.conf.file=gatling-ci.conf -Dgatling.runDescription="warm-up" || true
+          curl -s -X POST "$SHOPLITE_URL/api/admin/reset"
+          ./mvnw -B gatling:test -Dgatling.simulationClass=shoplite.capstone.BlackFridaySimulation \
+            -Dprofile=load -Dmultiplier="$MULTIPLIER" -Dgatling.conf.file=gatling-ci.conf \
+            -Dgatling.runDescription="Nightly $GITHUB_RUN_NUMBER, ${GITHUB_SHA::7}, ${MULTIPLIER}x, pod ${APP_CPUS} CPU" \
+            | tee target/load.log
+          # A run stopped at the lab ceiling (more than 27 shoppers at once) is red, whatever the assertions say
+          if grep -q "LAB CEILING" target/load.log; then exit 1; fi
+
+      - name: Keep the reports and the pod's CPU throttling
+        if: ${{ !cancelled() }}
+        run: docker compose -f capstone/staging.compose.yaml exec -T app cat /sys/fs/cgroup/cpu.stat > target/gatling/cpu.stat || true
+
+      - name: Upload
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: capstone-nightly-${{ github.run_number }}
+          path: target/gatling/
+          retention-days: 30
