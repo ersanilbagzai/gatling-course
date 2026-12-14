@@ -1,0 +1,19 @@
+# Capstone (lecture 19.4): ShopLite as ONE production pod: the same jar, inside a container
+# with the pod's CPU and memory limits from the brief (500m CPU, 1 GiB). ShopLite is not changed.
+# Build ShopLite once (./mvnw package in its folder), stop any ShopLite on 8080, then from this repo:
+#   SHOPLITE=/path/to/shoplite docker compose -f capstone/staging.compose.yaml up -d
+#   APP_CPUS=1.0 SHOPLITE=... docker compose -f capstone/staging.compose.yaml up -d   (a bigger pod)
+# The monitoring stack of lecture 15.4 (monitoring/compose.yaml) watches it on localhost:8080.
+name: shoplite-staging
+
+services:
+  app:
+    image: eclipse-temurin:25.0.5.1_2-jdk
+    command: ["java", "-jar", "/app/shoplite.jar", "--shoplite.admin.allow-remote-reset=true"]
+    volumes:
+      - ${SHOPLITE:?set SHOPLITE to your ShopLite folder}/target/shoplite-1.0.0.jar:/app/shoplite.jar:ro
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    # The pod's limits. Docker enforces the CPU share the way Kubernetes does (a CFS quota)
+    cpus: ${APP_CPUS:-0.5}
+    mem_limit: 1g
