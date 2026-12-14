@@ -1,0 +1,44 @@
+// Appendix D.1: the same ShopLite simulations, built and run by Gradle instead of Maven
+plugins {
+  id 'java'
+  // The Gatling plugin for Gradle. Its version is the Gatling version (3.16.1)
+  id 'io.gatling.gradle' version '3.16.1'
+}
+
+repositories {
+  mavenCentral()
+}
+
+// Same bytecode level as the Maven build (maven.compiler.release 11)
+tasks.withType(JavaCompile).configureEach {
+  options.release = 11
+  options.encoding = 'UTF-8'
+}
+
+sourceSets {
+  gatling {
+    java {
+      // 1st folder: this project's own simulations (the Recorder writes here)
+      // 2nd folder: the course's Java code, reused as it is, not copied
+      srcDirs = ['src/gatling/java', '../../src/test/java']
+      // Only what the smoke suite needs (no gRPC, Kafka, JMS... dependencies in this build)
+      include 'shoplite/Protocols.java', 'shoplite/config/**', 'shoplite/endpoints/**',
+          'shoplite/chains/**', 'shoplite/suite/**'
+    }
+  }
+}
+
+gatling {
+  // Setting jvmArgs REPLACES the plugin's defaults, so we repeat them all and change only -Xmx (1G -> 2G).
+  // This list is what plugin 3.16.1 really passes (seen with --debug); the docs page shows an older one
+  jvmArgs = [
+      '-XX:+HeapDumpOnOutOfMemoryError',
+      '-XX:MaxInlineLevel=20',
+      '-XX:MaxTrivialSize=12',
+      '--sun-misc-unsafe-memory-access=allow',
+      '--enable-native-access=ALL-UNNAMED',
+      '--add-opens=java.base/java.lang=ALL-UNNAMED',
+      '--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED',
+      '-Xmx2G'
+  ]
+}

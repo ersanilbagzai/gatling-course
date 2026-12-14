@@ -1,0 +1,2 @@
+// Appendix D.1: a Gradle build for the course simulations, next to the Maven one (the main pom is untouched)
+rootProject.name = 'shoplite-gatling-gradle'

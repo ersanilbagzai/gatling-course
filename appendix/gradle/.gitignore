@@ -1,0 +1,3 @@
+# Appendix D.1: Gradle's cache and build output (reports land in build/reports/gatling)
+.gradle/
+build/
