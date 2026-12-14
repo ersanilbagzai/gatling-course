@@ -1,0 +1,34 @@
+// Lecture 13.5: the warehouse's stock service, the contract both sides compile from
+syntax = "proto3";
+
+package shoplite.stock;
+
+option java_package = "shoplite.stock";
+option java_multiple_files = true;
+
+message StockRequest {
+  int32 product_id = 1;
+}
+
+message StockReply {
+  int32 product_id = 1;
+  int32 available = 2;
+}
+
+message PhotoRequest {
+  int32 product_id = 1;
+  int32 size_kb = 2;
+}
+
+message PhotoReply {
+  bytes data = 1;
+}
+
+service StockService {
+  // unary: one request, one reply
+  rpc GetStock(StockRequest) returns (StockReply);
+  // server streaming: one request, three replies, then the server ends the stream
+  rpc WatchStock(StockRequest) returns (stream StockReply);
+  // unary with a big reply, to test messages over 4 MB
+  rpc GetPhoto(PhotoRequest) returns (PhotoReply);
+}
