@@ -5,7 +5,7 @@ import static io.gatling.javaapi.http.HttpDsl.*;
 
 import io.gatling.javaapi.core.*;
 
-/** Lecture 14.5: the same request twice per user: on a new connection, then on a kept-alive one. */
+/** The same request twice per user: on a new connection, then on a kept-alive one. */
 public class ResponseTimeSimulation extends Simulation {
 
   ScenarioBuilder shopper = scenario("Shopper")

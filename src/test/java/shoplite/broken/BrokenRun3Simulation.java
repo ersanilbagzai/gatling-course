@@ -6,7 +6,7 @@ import static io.gatling.javaapi.http.HttpDsl.*;
 import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 
-/** Lecture 14.6, broken run 3: "Straight to ShopLite it is green; through the load balancer it is red." */
+/** Broken run 3: "Straight to ShopLite it is green; through the load balancer it is red." */
 public class BrokenRun3Simulation extends Simulation {
 
   // -DlbUrl=... : the load balancer in front of ShopLite (default: ResetProxy on 8090)

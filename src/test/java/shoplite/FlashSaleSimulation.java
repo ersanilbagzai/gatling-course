@@ -12,7 +12,7 @@ import shoplite.chains.Cart;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 12.3: one user picks the deal, 15 others share it, and we count what they did. */
+/** One user picks the deal, 15 others share it, and we count what they did. */
 public class FlashSaleSimulation extends Simulation {
 
   // Gatling 3.16 shared queue: the deal desk puts ONE product id, everybody peeks at it

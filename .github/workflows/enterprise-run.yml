@@ -1,4 +1,4 @@
-# Lecture 17.5: deploy the simulation to Gatling Enterprise, run it there, and fail the job when it fails.
+# Deploy the simulation to Gatling Enterprise, run it there, and fail the job when it fails.
 # Needs a repository secret GATLING_ENTERPRISE_API_TOKEN (permission: Configure)
 # and a repository variable GATLING_SIMULATION_ID (the test's ID, copied from Gatling Enterprise).
 name: Gatling Enterprise run
@@ -6,7 +6,7 @@ name: Gatling Enterprise run
 on:
   workflow_dispatch:
   schedule:
-    # Every weekday at 02:00 UTC: the nightly tier from lecture 16.5. Each run costs credits
+    # Every weekday at 02:00 UTC: the nightly tier. Each run costs credits
     - cron: "0 2 * * 1-5"
 
 # A new run cancels a run of this workflow that is still going on the same branch

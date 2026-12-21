@@ -6,7 +6,7 @@ import java.net.Socket;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Lecture 14.6: a tiny TCP proxy that plays the shop's load balancer, with a connection limit.
+ * A tiny TCP proxy that plays the shop's load balancer, with a connection limit.
  * Above the limit it answers a new connection with a TCP reset, like a proxy that ran out of
  * connection slots (HAProxy maxconn, NGINX worker_connections, a cloud LB quota).
  * Run it from the project folder: java scripts/ResetProxy.java 8090 localhost:8080 20

@@ -7,7 +7,7 @@ import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 import java.time.Duration;
 
-/** Lecture 14.2: three network failures, reproduced through NGINX (troubleshooting/nginx). */
+/** Three network failures, reproduced through NGINX (troubleshooting/nginx). */
 public class NetworkErrorsSimulation extends Simulation {
 
   // -DproxyUrl=http://localhost:8088 : the NGINX in front of ShopLite (default http://localhost:8088)

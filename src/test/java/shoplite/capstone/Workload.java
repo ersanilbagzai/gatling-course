@@ -3,7 +3,7 @@ package shoplite.capstone;
 import java.time.Duration;
 
 /**
- * Capstone (lecture 19.2): the Black Friday workload model, from capstone/data.
+ * Capstone: the Black Friday workload model, from capstone/data.
  * Production numbers first, then how the course lab scales them down (one pod's share, faster readers).
  */
 public final class Workload {

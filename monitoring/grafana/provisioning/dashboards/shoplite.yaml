@@ -1,4 +1,4 @@
-# Lecture 15.4: load every dashboard JSON from /var/lib/grafana/dashboards into a "ShopLite" folder
+# Load every dashboard JSON from /var/lib/grafana/dashboards into a "ShopLite" folder
 apiVersion: 1
 providers:
   - name: ShopLite

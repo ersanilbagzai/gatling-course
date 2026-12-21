@@ -1,0 +1,6 @@
+# For the pipeline: adds one switch to ShopLite's own compose.yaml.
+# SLOW_SEARCH_MS=1000 makes every product search one second slower, to prove that the gate goes red.
+services:
+  app:
+    environment:
+      SHOPLITE_BOTTLENECK_SLOWSEARCHMS: ${SLOW_SEARCH_MS:-0}

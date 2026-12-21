@@ -1,4 +1,4 @@
-// Lecture 18.5: the ShopLite checkout journey in k6, twin of shoplite.migration.CheckoutK6TwinSimulation.
+// The ShopLite checkout journey in k6, twin of shoplite.migration.CheckoutK6TwinSimulation.
 // Run: k6 run -e SHOPLITE_URL=http://localhost:8080 migration/k6/checkout.js
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';

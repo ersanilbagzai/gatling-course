@@ -6,7 +6,7 @@ import io.gatling.javaapi.core.*;
 import shoplite.chains.Catalog;
 import shoplite.config.Settings;
 
-/** Lecture 11.3: stairs for a capacity test, a stress peak for a spike. Pick one with -Dshape. */
+/** Stairs for a capacity test, a stress peak for a spike. Pick one with -Dshape. */
 public class CapacitySimulation extends Simulation {
 
   ScenarioBuilder browse = scenario("Browse catalog")

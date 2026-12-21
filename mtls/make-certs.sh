@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lecture 9.5: make every key and certificate the mTLS demo needs, with the JDK's keytool only.
+# Make every key and certificate the mTLS demo needs, with the JDK's keytool only.
 # Writes files into this folder and src/test/resources/keys. Touches nothing else (no system keychain).
 set -euo pipefail
 cd "$(dirname "$0")"

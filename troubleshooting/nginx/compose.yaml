@@ -1,4 +1,4 @@
-# Lecture 14.2: an NGINX proxy in front of ShopLite, with faults we switch on by path.
+# An NGINX proxy in front of ShopLite, with faults we switch on by path.
 # ShopLite runs on the host (port 8080). NGINX listens on localhost:8088 (HTTP) and localhost:8447 (TLS fault).
 name: shoplite-nginx
 services:

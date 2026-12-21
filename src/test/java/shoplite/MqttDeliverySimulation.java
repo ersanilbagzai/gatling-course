@@ -7,7 +7,7 @@ import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.mqtt.*;
 import java.time.Duration;
 
-/** Lecture 13.6: delivery vans report their position over MQTT and wait for the broker to deliver it. */
+/** Delivery vans report their position over MQTT and wait for the broker to deliver it. */
 public class MqttDeliverySimulation extends Simulation {
 
   // -Dusers=5 : vans, one a second (default 5). Community Edition stops an MQTT test at the 6th user

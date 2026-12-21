@@ -6,7 +6,7 @@ import io.gatling.javaapi.core.*;
 import shoplite.Protocols;
 
 /**
- * Capstone (lecture 19.3): Black Friday readiness for ShopLite. One simulation, five profiles:
+ * Capstone: Black Friday readiness for ShopLite. One simulation, five profiles:
  *   -Dprofile=debug   one user per journey, no pauses (add -DhttpLog=DEBUG to see failing requests)
  *   -Dprofile=smoke   normal peak (1x) for 30 s: the pull-request gate
  *   -Dprofile=load    ramp to 5x in 10 s, hold 40 s: the Black Friday test

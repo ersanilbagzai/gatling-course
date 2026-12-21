@@ -8,7 +8,7 @@ import io.gatling.javaapi.http.*;
 import java.time.Duration;
 
 /**
- * Lecture 18.2: migration/jmeter/checkout.jmx converted element by element, as the
+ * Migration/jmeter/checkout.jmx converted element by element, as the
  * gatling-convert-from-jmeter skill describes. A compilable starting point, not a finished test.
  */
 public class CheckoutFromJmeterSimulation extends Simulation {

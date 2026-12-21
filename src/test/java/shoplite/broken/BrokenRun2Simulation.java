@@ -6,7 +6,7 @@ import static io.gatling.javaapi.http.HttpDsl.*;
 import io.gatling.javaapi.core.*;
 import shoplite.Protocols;
 
-/** Lecture 14.6, broken run 2: "Green today, but the full-rate run dies with Address already in use." */
+/** Broken run 2: "Green today, but the full-rate run dies with Address already in use." */
 public class BrokenRun2Simulation extends Simulation {
 
   // A partner price-comparison server syncs 6 product prices at once, many times a second

@@ -7,7 +7,7 @@ import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Lecture 12.3: no HTTP at all. 20 users each count 10,000 times into shared Java fields. */
+/** No HTTP at all. 20 users each count 10,000 times into shared Java fields. */
 public class ThreadSafetySimulation extends Simulation {
 
   static final int USERS = 20;

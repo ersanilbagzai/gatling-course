@@ -7,7 +7,7 @@ import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Lecture 14.1: budget shoppers open random products and only accept prices up to 100. */
+/** Budget shoppers open random products and only accept prices up to 100. */
 public class ReadingErrorsSimulation extends Simulation {
 
   // -Drate=5 : budget shoppers arriving per second (default 5)

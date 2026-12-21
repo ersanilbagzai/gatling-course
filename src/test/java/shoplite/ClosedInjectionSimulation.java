@@ -6,7 +6,7 @@ import io.gatling.javaapi.core.*;
 import shoplite.chains.Catalog;
 import shoplite.config.Settings;
 
-/** Lecture 11.2: closed injection. Each step says how many users are INSIDE. One leaves, one enters. */
+/** Closed injection. Each step says how many users are INSIDE. One leaves, one enters. */
 public class ClosedInjectionSimulation extends Simulation {
 
   // Same visit as 11.1: 2 requests, about 1.5 s from arrival to exit

@@ -1,4 +1,4 @@
-# Lecture 16.6: what "docker build -f docker/Dockerfile.gatling" never sends to Docker
+# What "docker build -f docker/Dockerfile.gatling" never sends to Docker
 target
 .git
 baselines

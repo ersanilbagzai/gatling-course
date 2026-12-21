@@ -8,7 +8,7 @@ import io.gatling.javaapi.kafka.*;
 import java.time.Duration;
 import shoplite.kafka.ShippingService;
 
-/** Lecture 13.6: send an order to Kafka and measure until the shipping event comes back. */
+/** Send an order to Kafka and measure until the shipping event comes back. */
 public class KafkaOrdersSimulation extends Simulation {
 
   // -Dusers=5 : users, one a second (default 5). Community Edition stops a Kafka test at the 6th user

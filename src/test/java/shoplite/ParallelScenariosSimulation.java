@@ -10,7 +10,7 @@ import shoplite.chains.Checkout;
 import shoplite.chains.WebShop;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 12.1: two kinds of shoppers at once, each with its own protocol and its own accounts. */
+/** Two kinds of shoppers at once, each with its own protocol and its own accounts. */
 public class ParallelScenariosSimulation extends Simulation {
 
   // -DapiRate=1 : mobile-app shoppers arriving per second (default 1)

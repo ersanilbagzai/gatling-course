@@ -11,7 +11,7 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Capstone (lecture 19.1): makes the "production" data of the brief. Synthetic, nothing real:
+ * Capstone: makes the "production" data of the brief. Synthetic, nothing real:
  * documentation IP ranges (RFC 5737), no user names, random session ids, a fixed seed.
  *   capstone/data/hourly-sessions.csv          sessions and orders per hour of one normal Friday
  *   capstone/data/access-peak-hour-sample.log  every request of a 1% sample of the sessions that

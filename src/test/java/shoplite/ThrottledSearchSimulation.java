@@ -6,7 +6,7 @@ import io.gatling.javaapi.core.*;
 import shoplite.config.Settings;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 11.4: a throttle caps requests per second. It never adds users, so inject enough of them. */
+/** A throttle caps requests per second. It never adds users, so inject enough of them. */
 public class ThrottledSearchSimulation extends Simulation {
 
   // One request per loop, as the docs advise. Users loop forever: the end of the throttle stops the run

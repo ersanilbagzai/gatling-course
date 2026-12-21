@@ -4,7 +4,7 @@ import io.gatling.core.Predef._
 import io.gatling.http.Predef._
 import scala.concurrent.duration._
 
-// Lecture 18.3: a Gatling 3.x-era Scala simulation (old ${} EL, Scala DSL), kept as the "before" picture.
+// A Gatling 3.x-era Scala simulation (old ${} EL, Scala DSL), kept as the "before" picture.
 // It is not compiled by this project. The Java translation is src/test/java/shoplite/migration/CheckoutFromScalaSimulation.java
 class CheckoutScalaSimulation extends Simulation {
 

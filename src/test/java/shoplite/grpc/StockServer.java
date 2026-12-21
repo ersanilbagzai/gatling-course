@@ -21,7 +21,7 @@ import shoplite.stock.StockRequest;
 import shoplite.stock.StockServiceGrpc;
 
 /**
- * Lecture 13.5: a tiny stand-in for the warehouse's gRPC stock service. ShopLite has no gRPC API.
+ * A tiny stand-in for the warehouse's gRPC stock service. ShopLite has no gRPC API.
  * Run it in its own Terminal tab, from the project folder:
  * ./mvnw -q test-compile org.codehaus.mojo:exec-maven-plugin:3.8.0:java -Dexec.mainClass=shoplite.grpc.StockServer -Dexec.classpathScope=test
  */

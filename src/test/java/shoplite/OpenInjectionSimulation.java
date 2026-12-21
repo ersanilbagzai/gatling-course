@@ -6,7 +6,7 @@ import io.gatling.javaapi.core.*;
 import shoplite.chains.Catalog;
 import shoplite.config.Settings;
 
-/** Lecture 11.1: open injection. Each step says when users ARRIVE. Each user browses once: 2 requests. */
+/** Open injection. Each step says when users ARRIVE. Each user browses once: 2 requests. */
 public class OpenInjectionSimulation extends Simulation {
 
   // One visit: Search products, read for 1 to 2 s, Product details. 2 requests per user

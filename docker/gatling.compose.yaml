@@ -1,25 +1,10 @@
-# Lecture 16.6: runs the Gatling container on the same network as ShopLite's own compose stack.
-# It adds to ShopLite's compose.yaml. Build the image first (docker/Dockerfile.gatling), then from this repo:
+# Gatling in a container, on the same network as ShopLite. Build the image first, then from the course folder:
 #   docker compose -f $SHOPLITE/compose.yaml -f docker/gatling.compose.yaml run --rm gatling
 services:
-  # ShopLite's app gets a health check, so Gatling starts only when the shop is ready (seeded)
-  app:
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fs localhost:8080/actuator/health/readiness || exit 1"]
-      interval: 2s
-      timeout: 3s
-      retries: 60
-
   gatling:
     image: shoplite-gatling:1.0
-    # Only "docker compose run gatling" starts it, never a plain "docker compose up"
     profiles: ["load"]
-    depends_on:
-      app:
-        condition: service_healthy
     environment:
-      # Inside the network, ShopLite is the service "app" on its container port 8080, not localhost
       SHOPLITE_URL: http://app:8080
-    # The load generator gets its own fixed share of the machine
     cpus: 2
     mem_limit: 3g

@@ -1,6 +1,6 @@
 package shoplite.ci;
 
-/** Lecture 16.2: the gate's knobs. A -D property wins, then an environment variable, then the default. */
+/** The gate's knobs. A -D property wins, then an environment variable, then the default. */
 public final class GateParams {
 
   private GateParams() {}

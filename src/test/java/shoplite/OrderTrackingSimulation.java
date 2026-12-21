@@ -10,7 +10,7 @@ import shoplite.chains.Cart;
 import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 
-/** Lecture 13.7 (exercise solution): every shopper places an order, then follows it on SSE until SHIPPED. */
+/** Exercise solution: every shopper places an order, then follows it on SSE until SHIPPED. */
 public class OrderTrackingSimulation extends Simulation {
 
   // -Drate=2 : shoppers arriving per second (default 2)
@@ -19,7 +19,7 @@ public class OrderTrackingSimulation extends Simulation {
   // -Dduration=20 : seconds of arrivals (default 20)
   static final int DURATION = Integer.getInteger("duration", 20);
 
-  // Before the first user and after the last one: a clean ShopLite (lecture 12.2)
+  // Before the first user and after the last one: a clean ShopLite
   @Override
   public void before() {
     System.out.println("before(): " + SetupTeardownSimulation.resetShopLite());

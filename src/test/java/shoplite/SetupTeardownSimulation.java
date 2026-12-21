@@ -14,7 +14,7 @@ import shoplite.chains.Cart;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 12.2: clean up, seed the data, then the load, then clean up again. */
+/** Clean up, seed the data, then the load, then clean up again. */
 public class SetupTeardownSimulation extends Simulation {
 
   // -Drate=2 : shoppers arriving per second once the catalog is seeded (default 2)

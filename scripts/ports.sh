@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lecture 14.4: count how many local ports are stuck in TIME_WAIT towards one server port.
+# Count how many local ports are stuck in TIME_WAIT towards one server port.
 # Usage: scripts/ports.sh [port] [seconds]   e.g. scripts/ports.sh 8080 1 (once), scripts/ports.sh 8080 40 (every 5 s)
 # Read-only: it only runs netstat and sysctl. macOS and Linux.
 PORT=${1:-8080}

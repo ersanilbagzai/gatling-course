@@ -7,7 +7,7 @@ import io.gatling.javaapi.core.*;
 import java.time.Duration;
 import shoplite.Protocols;
 
-/** Lecture 14.6, run 1 fixed: the app's wait between screens is a pause, not a sleep. */
+/** Run 1 fixed: the app's wait between screens is a pause, not a sleep. */
 public class BrokenRun1Simulation extends Simulation {
 
   // The mobile app waits a little between screens: pause() frees the thread while it waits

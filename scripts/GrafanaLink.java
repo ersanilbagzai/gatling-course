@@ -5,7 +5,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Lecture 15.4: print the Grafana link that shows exactly the time window of one Gatling run.
+ * Print the Grafana link that shows exactly the time window of one Gatling run.
  * Usage: java scripts/GrafanaLink.java target/gatling/reporttoursimulation-20261214101500123
  * The folder name ends with the run's start time in UTC; simulation.log is last written when the run ends.
  */

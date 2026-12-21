@@ -8,7 +8,7 @@ import io.gatling.javaapi.http.*;
 import java.time.Duration;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 13.2: the ShopLite support chat over a WebSocket. */
+/** The ShopLite support chat over a WebSocket. */
 public class SupportChatSimulation extends Simulation {
 
   // -DchatRate=2 : chat users arriving per second (default 2)

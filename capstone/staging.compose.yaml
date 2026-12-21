@@ -1,9 +1,9 @@
-# Capstone (lecture 19.4): ShopLite as ONE production pod: the same jar, inside a container
+# Capstone: ShopLite as ONE production pod: the same jar, inside a container
 # with the pod's CPU and memory limits from the brief (500m CPU, 1 GiB). ShopLite is not changed.
 # Build ShopLite once (./mvnw package in its folder), stop any ShopLite on 8080, then from this repo:
 #   SHOPLITE=/path/to/shoplite docker compose -f capstone/staging.compose.yaml up -d
 #   APP_CPUS=1.0 SHOPLITE=... docker compose -f capstone/staging.compose.yaml up -d   (a bigger pod)
-# The monitoring stack of lecture 15.4 (monitoring/compose.yaml) watches it on localhost:8080.
+# The monitoring stack (monitoring/compose.yaml) watches it on localhost:8080.
 name: shoplite-staging
 
 services:

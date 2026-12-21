@@ -12,7 +12,7 @@ import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 15.5: one steady load that touches the shoe page, the product page and checkout. */
+/** One steady load that touches the shoe page, the product page and checkout. */
 public class BottleneckHuntSimulation extends Simulation {
 
   // -Darrivals=4.5 : new shoppers per second, both journeys together (default 4.5 = 1.5 buyers per second)

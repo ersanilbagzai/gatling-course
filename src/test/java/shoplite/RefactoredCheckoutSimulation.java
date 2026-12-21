@@ -6,7 +6,7 @@ import io.gatling.javaapi.core.*;
 import shoplite.chains.WebShop;
 import shoplite.config.Settings;
 
-/** Lecture 10.4: recorded/WebCheckoutRecording, rebuilt from the suite's own parts. */
+/** Recorded/WebCheckoutRecording, rebuilt from the suite's own parts. */
 public class RefactoredCheckoutSimulation extends Simulation {
 
   // Recorded: user0001 for everybody. Now: one account per virtual user, each row once

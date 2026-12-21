@@ -1,4 +1,4 @@
-# Lecture 15.5: switches ShopLite's three seeded problems on or off without editing ShopLite.
+# Switches ShopLite's three seeded problems on or off without editing ShopLite.
 # It adds to ShopLite's own compose.yaml. Run it from this repo, with SHOPLITE set to your ShopLite folder:
 #   docker compose -f $SHOPLITE/compose.yaml -f analysis/hunt.compose.yaml up -d --build
 # Every problem is ON unless you switch it off in the shell, for example:

@@ -17,7 +17,7 @@ public final class WebShop {
   public static final ChainBuilder addFirstResult =
       exec(WebEndpoints.searchPage).pause(1, 2).exec(WebEndpoints.addToCart);
 
-  // Reads: searchTerm, csrf. Writes: productId, csrf (lecture 10.4)
+  // Reads: searchTerm, csrf. Writes: productId, csrf
   public static final ChainBuilder addResultFor =
       exec(WebEndpoints.searchFor).pause(1, 2).exec(WebEndpoints.addToCart);
 

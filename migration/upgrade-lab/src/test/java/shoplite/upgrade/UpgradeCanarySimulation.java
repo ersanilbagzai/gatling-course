@@ -7,7 +7,7 @@ import static io.gatling.javaapi.jdbc.JdbcDsl.*;
 import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 
-/** Lecture 18.4: the canary after the upgrade to 3.16.1: four changes, each one from the upgrade guide or release notes. */
+/** The canary after the upgrade to 3.16.1: four changes, each one from the upgrade guide or release notes. */
 public class UpgradeCanarySimulation extends Simulation {
 
   HttpProtocolBuilder httpProtocol = http

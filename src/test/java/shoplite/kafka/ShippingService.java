@@ -12,7 +12,7 @@ import org.apache.kafka.common.serialization.StringDeserializer;
 import org.apache.kafka.common.serialization.StringSerializer;
 
 /**
- * Lecture 13.6: a stand-in for the shipping service. It reads every record on the "orders" topic
+ * A stand-in for the shipping service. It reads every record on the "orders" topic
  * and writes {"orderId":...,"status":"SHIPPED"} on "order-events", with the same key, 200 ms later.
  */
 public final class ShippingService implements Runnable {

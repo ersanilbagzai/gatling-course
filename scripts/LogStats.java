@@ -13,7 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Capstone (lecture 19.2): turns the brief's production data into workload-model numbers.
+ * Capstone: turns the brief's production data into workload-model numbers.
  * Reads the hourly CSV and the 1% peak-hour access log sample, groups requests into sessions
  * (by sid), names each session's journey, and prints arrivals, mix, think time and response times.
  * Usage: java scripts/LogStats.java capstone/data 100

@@ -10,7 +10,7 @@ import shoplite.chains.Cart;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 12.5 (exercise solution): a merchant restocks while shoppers buy. */
+/** Exercise solution: a merchant restocks while shoppers buy. */
 public class RestockSimulation extends Simulation {
 
   // -Dshoppers=12 : shoppers arriving over 12 seconds, one a second (default 12)
@@ -22,13 +22,13 @@ public class RestockSimulation extends Simulation {
   // The merchant restocks 3 times, every 4 seconds
   static final int RESTOCKS = 3;
 
-  // The shelf: one entry per unit. ONE object, shared by all three scenarios (lecture 8.4)
+  // The shelf: one entry per unit. ONE object, shared by all three scenarios
   static final SharedQueueBuilder SHELF = sharedQueue("shelf");
 
-  // Plain Java counter, written by many users at once: thread-safe (lecture 12.3)
+  // Plain Java counter, written by many users at once: thread-safe
   static final AtomicInteger SOLD = new AtomicInteger();
 
-  // Before the first user and after the last one: a clean ShopLite (lecture 12.2)
+  // Before the first user and after the last one: a clean ShopLite
   @Override
   public void before() {
     System.out.println("before(): " + SetupTeardownSimulation.resetShopLite());

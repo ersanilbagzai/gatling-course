@@ -15,12 +15,12 @@ import shoplite.chains.WebShop;
 import shoplite.endpoints.ApiEndpoints;
 import shoplite.endpoints.WebEndpoints;
 
-/** Capstone (lecture 19.3): the four journeys of the production log, built from the course's endpoints. */
+/** Capstone: the four journeys of the production log, built from the course's endpoints. */
 public final class CapstoneJourneys {
 
   private CapstoneJourneys() {}
 
-  // The lab's ceiling (lectures 19.3 and 19.4): never more than 27 shoppers inside at once on a laptop.
+  // The lab's ceiling: never more than 27 shoppers inside at once on a laptop.
   // The model stays open (shoppers keep arriving), but when a new shopper would be the 28th inside,
   // the run stops: ShopLite is no longer keeping up, and the laptop must not go further.
   // The report is still written; CI also fails the job when it finds "LAB CEILING" in the log.

@@ -38,22 +38,24 @@ are documentation ranges, there are no user names, and the session ids are rando
    `rt` = server time in seconds, `sid` = the session's id.
 
 ## 5. What you deliver
-| # | Deliverable | Lecture |
-|---|---|---|
-| 1 | A workload model: sessions per second at peak and at 5 ×, journey mix, think time, concurrency, test data, each number traced to the data | 19.2 |
-| 2 | A Gatling suite for the four journeys: JWT login and API checkout, form login and CSRF checkout, correlation, unique accounts, open-model populations, the target as SLOs, a debug profile | 19.3 |
-| 3 | Load, stress and soak runs on one production-sized pod, and the bottleneck you find, proved with the Gatling report and the server's metrics | 19.4 |
-| 4 | CI: a pull-request smoke test and a nightly Black Friday test in GitHub Actions, with proof that the gate goes red | 19.5 |
-| 5 | A one-page readiness report for me: verdict first | 19.6 |
+1. **A one-page workload model:** sessions per second at peak and at 5 ×, journey mix, think time and the
+   Little's Law check, each number traced to the data.
+2. **A Gatling suite** in the course's framework shape: JWT login, CSRF checkout, correlation, one account
+   per buyer, and open-model populations for browsers, searchers and buyers.
+3. **SLOs that encode the target**, and a one-user debug run.
+4. **A bottleneck analysis:** the symptom in the report, the evidence on the server, the fix and a re-run.
+5. **A GitHub Actions workflow:** a smoke run per pull request and a nightly load run, with proof that the
+   gate goes red.
+6. **A one-page readiness report** for me: verdict first.
 
-## 6. How it is marked (20 points)
-| Criterion | 4 points | 2 points | 0 points |
-|---|---|---|---|
-| Workload model | Every rate, share and pause is derived from the data, with the arithmetic and the scaling stated | Numbers are plausible but not traced to the data | "100 users" |
-| Script realism | Correlated tokens, cart, order and CSRF; one account per buyer; think time; both checkouts | One of these is missing | Hard-coded ids or a shared account |
-| Injection | Open model, one population per journey at its share, a profile per test type | Right total, wrong shape | Closed model or a single scenario |
-| Analysis | The report shows where, the server shows why; one change at a time; re-test against the target | A fix without evidence, or evidence without a fix | "It's slow" |
-| CI gate | Runs on pull requests and nightly; a red build is shown and explained | Runs but never shown failing | No gate |
+## 6. How it is marked (100 points)
+| Criterion | Points | You pass when |
+|---|---|---|
+| Workload model | 20 | Rates, mix and think time come from the logs, and the user count is justified |
+| Script realism | 25 | Correlation, unique data and think time; no hard-coded ids; named requests and groups |
+| Correct injection | 15 | Open model; the users charts match the model at 1 × and 5 × |
+| Analysis quality | 25 | The bottleneck is named with evidence from the report and the server, and a re-run proves the fix |
+| CI gate | 15 | The pipeline fails on a missed SLO, shown once on purpose |
 
 ## 7. Lab rules (your laptop is not production)
 - You test **one pod**, so send **one pod's share**: production traffic ÷ 10.

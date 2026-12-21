@@ -7,7 +7,7 @@ import java.time.Duration;
 import shoplite.config.Settings;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 11.5: stop after a number of requests, not after a time. */
+/** Stop after a number of requests, not after a time. */
 public class RequestBudgetSimulation extends Simulation {
 
   // -Drepeats=25 : searches per virtual user (default 25). -Dusers sets the users (default 1)

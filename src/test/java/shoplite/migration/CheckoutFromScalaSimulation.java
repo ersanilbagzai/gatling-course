@@ -6,7 +6,7 @@ import static io.gatling.javaapi.http.HttpDsl.*;
 import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 
-/** Lecture 18.3: migration/scala/CheckoutScalaSimulation.scala translated to the Java SDK, line by line. */
+/** Migration/scala/CheckoutScalaSimulation.scala translated to the Java SDK, line by line. */
 public class CheckoutFromScalaSimulation extends Simulation {
 
   // Scala: val httpProtocol = http.baseUrl(...)  ->  a typed field; -DbaseUrl so we can point it elsewhere

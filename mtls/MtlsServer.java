@@ -12,7 +12,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
 
 /**
- * Lecture 9.5: a tiny HTTPS server that only talks to clients with a trusted certificate.
+ * A tiny HTTPS server that only talks to clients with a trusted certificate.
  * Run it from the project folder: java mtls/MtlsServer.java
  */
 public class MtlsServer {

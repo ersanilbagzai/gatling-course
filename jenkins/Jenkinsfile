@@ -1,0 +1,26 @@
+pipeline {
+  agent any
+  environment {
+    SHOPLITE_URL = 'http://app:8080'
+  }
+  stages {
+    stage('Get the project') {
+      steps {
+        sh 'cp -R /course/pom.xml /course/mvnw /course/.mvn /course/src .'
+      }
+    }
+    stage('Quality gate') {
+      steps {
+        sh './mvnw -B gatling:test -Dgatling.simulationClass=shoplite.ci.CheckoutGateSimulation'
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'target/gatling/**', allowEmptyArchive: true
+      sh 'mkdir -p report && cp -R "$(ls -td target/gatling/*/ | head -1)". report/'
+      publishHTML(target: [reportDir: 'report', reportFiles: 'index.html', reportName: 'Gatling report',
+        keepAll: true, alwaysLinkToLastBuild: true, allowMissing: true])
+    }
+  }
+}

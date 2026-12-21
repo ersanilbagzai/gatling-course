@@ -21,7 +21,7 @@ public class StaticHeadersSimulation extends Simulation {
   {
     // Fail fast at build time: without a token every request would be a 401
     if (Settings.API_TOKEN.isEmpty()) {
-      throw new IllegalStateException("SHOPLITE_TOKEN is not set (lecture 9.1)");
+      throw new IllegalStateException("SHOPLITE_TOKEN is not set");
     }
     setUp(scn.injectOpen(atOnceUsers(1))).protocols(protocol);
   }

@@ -6,7 +6,7 @@ import static io.gatling.javaapi.http.HttpDsl.*;
 import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.http.*;
 
-/** Lecture 14.4: one connection pool per user (browsers) vs one shared pool (server to server). */
+/** One connection pool per user (browsers) vs one shared pool (server to server). */
 public class ConnectionsSimulation extends Simulation {
 
   // -Dshare=true : all virtual users share ONE connection pool (default false: one pool per user)

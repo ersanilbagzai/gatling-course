@@ -7,7 +7,7 @@ import io.gatling.javaapi.core.*;
 import io.gatling.javaapi.graphql.*;
 import shoplite.config.Settings;
 
-/** Lecture 13.4: the ShopLite catalogue over GraphQL, with the Gatling GraphQL SDK. */
+/** The ShopLite catalogue over GraphQL, with the Gatling GraphQL SDK. */
 public class CatalogGraphQlSimulation extends Simulation {
 
   // -DgqlUsers=5 : GraphQL shoppers (default 5, the most the free edition allows)

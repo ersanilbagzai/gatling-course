@@ -7,12 +7,12 @@ import io.gatling.javaapi.core.*;
 import shoplite.Protocols;
 
 /**
- * Lecture 18.2: CheckoutFromJmeterSimulation after the manual rework. Same journey, but
+ * CheckoutFromJmeterSimulation after the manual rework. Same journey, but
  * arrivals instead of looping threads, failing checks instead of silent defaults, pass marks in code.
  */
 public class CheckoutMigratedSimulation extends Simulation {
 
-  // Rework 1: one account per virtual user (user0001, user0002, ...), like lecture 8.7, not 10 recycled rows
+  // Rework 1: one account per virtual user (user0001, user0002, ...), not 10 recycled rows
   ChainBuilder login = exec(session -> session.set("username", String.format("user%04d", session.userId())))
       .exec(
           http("API login")

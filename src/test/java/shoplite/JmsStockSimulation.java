@@ -9,7 +9,7 @@ import jakarta.jms.Connection;
 import java.time.Duration;
 import shoplite.jms.WarehouseResponder;
 
-/** Lecture 13.6: JMS fire-and-forget and request-reply, against a local ActiveMQ broker. */
+/** JMS fire-and-forget and request-reply, against a local ActiveMQ broker. */
 public class JmsStockSimulation extends Simulation {
 
   // -Drate=2 : users arriving per second (default 2)

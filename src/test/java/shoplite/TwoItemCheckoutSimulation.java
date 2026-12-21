@@ -7,7 +7,7 @@ import shoplite.chains.WebShop;
 import shoplite.config.Settings;
 import shoplite.endpoints.WebEndpoints;
 
-/** Lecture 10.6 solution: recorded/TwoItemCheckoutRecording, rebuilt from the suite's own parts. */
+/** Exercise solution: recorded/TwoItemCheckoutRecording, rebuilt from the suite's own parts. */
 public class TwoItemCheckoutSimulation extends Simulation {
 
   // Recorded: user0002 for everybody. Now: one account per virtual user, each row once

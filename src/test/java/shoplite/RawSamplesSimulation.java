@@ -14,7 +14,7 @@ import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Lecture 15.3: keep your own raw samples (one CSV line per request), because simulation.log is not for you. */
+/** Keep your own raw samples (one CSV line per request), because simulation.log is not for you. */
 public class RawSamplesSimulation extends Simulation {
 
   // Where the samples go. Written once, after the run

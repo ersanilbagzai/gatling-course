@@ -1,4 +1,4 @@
-# Lecture 15.4: Prometheus and Grafana for the ShopLite running on your machine (port 8080).
+# Prometheus and Grafana for the ShopLite running on your machine (port 8080).
 # ShopLite itself is NOT in this file: start it as usual (java -jar or ./mvnw spring-boot:run),
 # with any bottleneck switch you want, and these two containers watch it.
 # Start: docker compose -f monitoring/compose.yaml up -d    Stop: docker compose -f monitoring/compose.yaml down

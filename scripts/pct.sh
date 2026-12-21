@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lecture 15.3: a percentile computed from your own raw samples (exact, nearest-rank method).
+# A percentile computed from your own raw samples (exact, nearest-rank method).
 # Usage: scripts/pct.sh target/raw-samples.csv 95 ["Search products"]
 # Columns of the CSV: timestamp,request,status,result,responseTimeMs. Read-only.
 FILE=${1:-target/raw-samples.csv}

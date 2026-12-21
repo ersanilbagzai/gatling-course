@@ -5,7 +5,7 @@ import static io.gatling.javaapi.core.CoreDsl.*;
 import io.gatling.javaapi.core.*;
 import shoplite.chains.Catalog;
 
-/** Lecture 14.3: a steady, small load to watch the load generator itself while it runs. */
+/** A steady, small load to watch the load generator itself while it runs. */
 public class GeneratorHealthSimulation extends Simulation {
 
   // -Drate=10 : shoppers arriving per second (default 10, the course's local limit)

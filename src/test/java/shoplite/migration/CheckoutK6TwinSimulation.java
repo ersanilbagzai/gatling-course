@@ -9,10 +9,10 @@ import shoplite.chains.Cart;
 import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 
-/** Lecture 18.5: the course's checkout journey at the same load as migration/k6/checkout.js. */
+/** The course's checkout journey at the same load as migration/k6/checkout.js. */
 public class CheckoutK6TwinSimulation extends Simulation {
 
-  // The chains from Section 6: login (user0001, user0002, ...), search + product, add to cart, checkout + get order
+  // The course's chains: login (user0001, user0002, ...), search + product, add to cart, checkout + get order
   ScenarioBuilder shoppers = scenario("Shoppers")
       .exec(Auth.login)
       .exitHereIfFailed()

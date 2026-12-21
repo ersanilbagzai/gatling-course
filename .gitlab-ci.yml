@@ -1,4 +1,4 @@
-# Lecture 16.4: the same quality gate as .github/workflows/perf-gate.yml, in GitLab CI.
+# The same quality gate as .github/workflows/perf-gate.yml, in GitLab CI.
 # Set SHOPLITE_GIT_URL in Settings > CI/CD > Variables (the clone URL of your ShopLite repository).
 stages:
   - perf
@@ -10,7 +10,7 @@ perf-gate:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE == "web"
   variables:
-    # Read by GateParams and Protocols (lecture 16.2). Change them in "Run pipeline" for a bigger run
+    # Read by GateParams and Protocols. Change them in "Run pipeline" for a bigger run
     GATE_RATE: "1.5"
     GATE_DURATION: "30"
     SLOW_SEARCH_MS: "0"

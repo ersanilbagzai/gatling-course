@@ -9,7 +9,7 @@ import shoplite.endpoints.ApiEndpoints;
 
 public class ThinkTimeSimulation extends Simulation {
 
-  // Debug helper (lecture 3.2): print the clock, so we can see the gaps
+  // Debug helper: print the clock, so we can see the gaps
   static ChainBuilder clock(String label) {
     return exec(session -> {
       System.out.println(LocalTime.now().withNano(0) + "  " + label);

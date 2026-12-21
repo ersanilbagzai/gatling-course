@@ -15,7 +15,7 @@
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
-    <!-- Lecture 13.5: gRPC. grpc-java and protobuf versions match what gatling-grpc-java 3.17.0 brings -->
+    <!-- gRPC. grpc-java and protobuf versions match what gatling-grpc-java 3.17.0 brings -->
     <grpc.version>1.86.0</grpc.version>
     <protobuf.version>4.37.0</protobuf.version>
     <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
@@ -40,28 +40,28 @@
       <version>2.5.252</version>
       <scope>test</scope>
     </dependency>
-    <!-- Lecture 13.4: the GraphQL SDK, an add-on (free edition: 5 users, 5 minutes) -->
+    <!-- The GraphQL SDK, an add-on (free edition: 5 users, 5 minutes) -->
     <dependency>
       <groupId>io.gatling</groupId>
       <artifactId>gatling-graphql-java</artifactId>
       <version>3.17.0</version>
       <scope>test</scope>
     </dependency>
-    <!-- Lecture 13.5: the gRPC plugin (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
+    <!-- The gRPC plugin (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
     <dependency>
       <groupId>io.gatling</groupId>
       <artifactId>gatling-grpc-java</artifactId>
       <version>3.17.0</version>
       <scope>test</scope>
     </dependency>
-    <!-- Lecture 13.6: the ActiveMQ client, plus an in-memory broker for runs without Docker (JMS itself ships with gatling-charts-highcharts) -->
+    <!-- The ActiveMQ client, plus an in-memory broker for runs without Docker (JMS itself ships with gatling-charts-highcharts) -->
     <dependency>
       <groupId>org.apache.activemq</groupId>
       <artifactId>activemq-broker</artifactId>
       <version>6.4.0</version>
       <scope>test</scope>
     </dependency>
-    <!-- Lecture 13.6: the Kafka and MQTT plugins (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
+    <!-- The Kafka and MQTT plugins (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
     <dependency>
       <groupId>io.gatling</groupId>
       <artifactId>gatling-kafka-java</artifactId>
@@ -90,7 +90,7 @@
         <artifactId>maven-jar-plugin</artifactId>
         <version>${maven-jar-plugin.version}</version>
       </plugin>
-      <!-- Lecture 13.5: turns src/test/protobuf/*.proto into Java classes before the tests compile -->
+      <!-- Turns src/test/protobuf/*.proto into Java classes before the tests compile -->
       <plugin>
         <groupId>io.github.ascopes</groupId>
         <artifactId>protobuf-maven-plugin</artifactId>
@@ -121,12 +121,12 @@
         <version>${gatling-maven-plugin.version}</version>
         <configuration>
           <!-- Enterprise Cloud (https://cloud.gatling.io/) configuration reference: https://docs.gatling.io/reference/integrations/build-tools/maven-plugin/#running-your-simulations-on-gatling-enterprise-cloud -->
-          <!-- Lecture 14.3: JVM options for the Gatling JVM (added after Gatling's defaults, so -Xmx2G wins over -Xmx1G) -->
+          <!-- JVM options for the Gatling JVM (added after Gatling's defaults, so -Xmx2G wins over -Xmx1G) -->
           <jvmArgs>
             <jvmArg>-Xmx2G</jvmArg>
           </jvmArgs>
         </configuration>
-        <!-- Lecture 12.4: "./mvnw verify" runs these simulations one after the other, one report each -->
+        <!-- "./mvnw verify" runs these simulations one after the other, one report each -->
         <executions>
           <execution>
             <id>catalog-smoke</id>

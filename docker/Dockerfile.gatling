@@ -1,4 +1,4 @@
-# Lecture 16.6: the course's Gatling project in a container, ready to run any simulation.
+# The course's Gatling project in a container, ready to run any simulation.
 # Build (from the repo root): docker build -f docker/Dockerfile.gatling -t shoplite-gatling:1.0 .
 # Run:  docker run --rm -e SHOPLITE_URL=http://host.docker.internal:8080 shoplite-gatling:1.0
 FROM eclipse-temurin:25.0.5.1_2-jdk

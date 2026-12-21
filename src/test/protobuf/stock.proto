@@ -1,4 +1,4 @@
-// Lecture 13.5: the warehouse's stock service, the contract both sides compile from
+// The warehouse's stock service, the contract both sides compile from
 syntax = "proto3";
 
 package shoplite.stock;

@@ -1,4 +1,4 @@
-# Lecture 13.6: three local brokers for the messaging demos. Start: docker compose up -d   Stop: docker compose down
+# Three local brokers for the messaging demos. Start: docker compose up -d   Stop: docker compose down
 name: shoplite-brokers
 
 services:

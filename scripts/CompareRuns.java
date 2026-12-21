@@ -6,10 +6,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Lecture 15.6: compares two Gatling HTML reports, request by request.
+ * Compares two Gatling HTML reports, request by request.
  * Usage: java scripts/CompareRuns.java <baseline report folder> <new report folder>
  * It reads the Stats table in each index.html. That HTML is not a stable API:
- * checked on Gatling 3.16.1 only.
+ * checked on Gatling 3.16.1.
  */
 public class CompareRuns {
 

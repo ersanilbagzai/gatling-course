@@ -11,7 +11,7 @@ import javax.naming.Context;
 import javax.naming.InitialContext;
 
 /**
- * Lecture 13.6: a stand-in for the warehouse service. It answers every message on the
+ * A stand-in for the warehouse service. It answers every message on the
  * stock.reserve queue with {"status":"RESERVED"}, copying the request's correlation id.
  */
 public final class WarehouseResponder {

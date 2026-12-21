@@ -1,4 +1,4 @@
-# Lecture 15.4: one job, ShopLite's Spring Boot actuator, every 5 seconds
+# One job, ShopLite's Spring Boot actuator, every 5 seconds
 global:
   scrape_interval: 5s
 scrape_configs:

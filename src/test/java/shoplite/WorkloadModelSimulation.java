@@ -6,55 +6,47 @@ import io.gatling.javaapi.core.*;
 import java.util.concurrent.ThreadLocalRandom;
 import shoplite.chains.Auth;
 import shoplite.chains.Cart;
-import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 11.6: the Section 1.5 workload model as three populations. */
+/** One hour of ShopLite's access log, as three populations. */
 public class WorkloadModelSimulation extends Simulation {
 
-  // -Darrivals=2 : new sessions per second, all journeys together (model: 10, demo default: 2)
-  static final double ARRIVALS = Double.parseDouble(System.getProperty("arrivals", "2"));
+  // Step 4: the think time after each page goes here
+  ChainBuilder think = pause(1, 3);
 
-  // -Dduration=30 : seconds of steady arrivals (model: 1200 for a 20-minute test, demo default: 30)
-  static final int DURATION = Integer.getInteger("duration", 30);
-
-  // -DthinkMin=1 -DthinkMax=3 : seconds a shopper reads a page (model: 10 to 18, demo default: 1 to 3)
-  static final int THINK_MIN = Integer.getInteger("thinkMin", 1);
-  static final int THINK_MAX = Integer.getInteger("thinkMax", 3);
-
-  // The scenario mix from Section 1.5: of every 100 arrivals, 60 browse, 25 search, 15 buy
-  static final double BROWSE = 0.60;
-  static final double SEARCH = 0.25;
-  static final double BUY = 0.15;
-
-  // Browse: open three products from the catalog, reading each one
-  ChainBuilder openRandomProduct =
+  // Step 1: three chains
+  ChainBuilder openProduct =
       exec(session -> session.set("productId", ThreadLocalRandom.current().nextInt(1, 501)))
           .exec(ApiEndpoints.product);
 
-  ScenarioBuilder browse = scenario("Browse")
-      .exec(openRandomProduct).pause(THINK_MIN, THINK_MAX)
-      .exec(openRandomProduct).pause(THINK_MIN, THINK_MAX)
-      .exec(openRandomProduct);
+  // Browse: 3 requests
+  ChainBuilder browse = exec(openProduct, think, openProduct, think, openProduct, think);
 
-  // Search: search, read the results, open the first product (the Catalog chain), then read it
-  ScenarioBuilder search = scenario("Search")
-      .exec(Catalog.browse).pause(THINK_MIN, THINK_MAX);
+  // Search: 2 requests
+  ChainBuilder search = exec(ApiEndpoints.search, think, ApiEndpoints.product, think);
 
-  // Buy: log in, find a product, add it to the cart, check out
-  ScenarioBuilder buy = scenario("Buy")
-      .exec(Auth.login)
-      .exitHereIfFailed()
-      .exec(Catalog.browse).pause(THINK_MIN, THINK_MAX)
-      .exec(Cart.addProduct, Checkout.placeOrder);
+  // Buy: 6 requests
+  ChainBuilder buy =
+      exec(Auth.login)
+          .exitHereIfFailed()
+          .exec(ApiEndpoints.search, think, ApiEndpoints.product, think)
+          .exec(Cart.addProduct, Checkout.placeOrder);
+
+  // -Dscale=2 : 1 = the hour as it was, 2 = twice the load (default 1)
+  static final double SCALE = Double.parseDouble(System.getProperty("scale", "1"));
+
+  // From the log: count in one hour / 3,600 seconds = arrivals per second
+  static final double BROWSE_RATE = 4320 / 3600.0;
+  static final double SEARCH_RATE = 1800 / 3600.0;
+  static final double BUY_RATE = 1080 / 3600.0;
 
   {
-    // One population per journey, each arriving at its share of the total rate
+    // Steps 2 and 3: three populations, open injection, a 30-second slice of the hour
     setUp(
-            browse.injectOpen(constantUsersPerSec(ARRIVALS * BROWSE).during(DURATION)),
-            search.injectOpen(constantUsersPerSec(ARRIVALS * SEARCH).during(DURATION)),
-            buy.injectOpen(constantUsersPerSec(ARRIVALS * BUY).during(DURATION)))
+        scenario("Browse").exec(browse).injectOpen(constantUsersPerSec(BROWSE_RATE * SCALE).during(30)),
+        scenario("Search").exec(search).injectOpen(constantUsersPerSec(SEARCH_RATE * SCALE).during(30)),
+        scenario("Buy").exec(buy).injectOpen(constantUsersPerSec(BUY_RATE * SCALE).during(30)))
         .protocols(Protocols.SHOPLITE)
         .slos(slo.requests().errorCount().is(0));
   }

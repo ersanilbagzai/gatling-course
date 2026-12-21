@@ -1,4 +1,4 @@
-// Lecture 16.4: the same quality gate as .github/workflows/perf-gate.yml, as a Jenkins declarative pipeline.
+// The same quality gate as .github/workflows/perf-gate.yml, as a Jenkins declarative pipeline.
 // Needs: a JDK 25 named "temurin-25" in Manage Jenkins > Tools, git and curl on the agent,
 // and the HTML Publisher plugin for the "Gatling report" link.
 pipeline {
@@ -21,7 +21,7 @@ pipeline {
   }
 
   environment {
-    // Read by Protocols (lecture 16.2). Parameters above become environment variables too
+    // Read by Protocols. Parameters above become environment variables too
     SHOPLITE_URL = 'http://localhost:8080'
   }
 

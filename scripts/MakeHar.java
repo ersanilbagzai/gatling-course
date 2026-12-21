@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 /**
  * Plays ShopLite's web shop like a browser (cookies, redirects, the CSS file, think time) and
  * writes every request and response to a HAR 1.2 file, the format Chrome's "Save all as HAR" makes.
- * For lectures 10.1-10.6, when you can't or don't want to record a real browser.
+ * For the Recorder lectures, when you can't or don't want to record a real browser.
  * Usage: java scripts/MakeHar.java web har/web-checkout.har
  *        java scripts/MakeHar.java two-items har/two-item-checkout.har
  */

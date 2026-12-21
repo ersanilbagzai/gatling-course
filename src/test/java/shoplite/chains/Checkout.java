@@ -10,7 +10,7 @@ public final class Checkout {
 
   private Checkout() {}
 
-  // Reads: token, orderId. Also reused by the web journey (lecture 6.6)
+  // Reads: token, orderId. Also reused by the web journey
   public static final ChainBuilder verifyOrder = exec(ApiEndpoints.getOrder);
 
   // Place the order, then read it back

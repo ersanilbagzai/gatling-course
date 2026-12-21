@@ -3,7 +3,7 @@
 
   <modelVersion>4.0.0</modelVersion>
 
-  <!-- Lecture 18.4: a small project frozen on an old Gatling, to practise upgrading. Run it from the repo root: ./mvnw -f migration/upgrade-lab/pom.xml -->
+  <!-- A small project frozen on an old Gatling, to practise upgrading. Run it from the repo root: ./mvnw -f migration/upgrade-lab/pom.xml -->
   <groupId>io.shoplite</groupId>
   <artifactId>shoplite-upgrade-lab</artifactId>
   <version>1.0.0-SNAPSHOT</version>
@@ -11,7 +11,7 @@
   <properties>
     <maven.compiler.release>11</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- Lecture 18.4: upgraded from 3.14.9 and plugin 4.20.16 -->
+    <!-- Upgraded from 3.14.9 and plugin 4.20.16 -->
     <gatling.version>3.16.1</gatling.version>
     <gatling-maven-plugin.version>4.22.3</gatling-maven-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>

@@ -9,7 +9,7 @@ import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
-/** Lecture 15.1: one 40-second run that gives every chart of the HTML report something to show. */
+/** One 40-second run that gives every chart of the HTML report something to show. */
 public class ReportTourSimulation extends Simulation {
 
   // -Dpeak=6 : open model, shoppers arriving per second at the top of the ramp (default 6)

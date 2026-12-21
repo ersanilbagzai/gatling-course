@@ -12,7 +12,7 @@ import shoplite.stock.StockReply;
 import shoplite.stock.StockRequest;
 import shoplite.stock.StockServiceGrpc;
 
-/** Lecture 13.5: unary and server-streaming gRPC calls to the warehouse's stock service. */
+/** Unary and server-streaming gRPC calls to the warehouse's stock service. */
 public class GrpcStockSimulation extends Simulation {
 
   // -Dusers=3 : users arriving at once (default 3). Community Edition stops a gRPC test at the 6th user

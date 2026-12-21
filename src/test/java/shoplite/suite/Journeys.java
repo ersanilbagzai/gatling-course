@@ -8,7 +8,7 @@ import shoplite.chains.Cart;
 import shoplite.chains.Catalog;
 import shoplite.chains.Checkout;
 
-/** Lecture 12.4: the journeys live here, so any simulation can combine them. */
+/** The journeys live here, so any simulation can combine them. */
 public final class Journeys {
 
   private Journeys() {}
