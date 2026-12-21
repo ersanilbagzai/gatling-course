@@ -1,0 +1,7 @@
+{
+  "name": "Course Mug #{mugNo}",
+  "category": "#{randomOneOf(Mugs,Lamps,Shoes)}",
+  "price": 9.99,
+  "stock": 10,
+  "description": "Code #{randomString(6,ABCDEF0123456789)}"
+}
