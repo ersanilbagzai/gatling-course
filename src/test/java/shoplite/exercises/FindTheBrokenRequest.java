@@ -19,7 +19,7 @@ public class FindTheBrokenRequest extends Simulation {
 
   ScenarioBuilder shopper = scenario("Shopper")
       .exec(http("Search shirts").get("/api/products").queryParam("q", "shirt"))
-      .exec(http("Product 2").get("/api/product/2"))
+      .exec(http("Product 2").get("/api/products/2/details"))
       .exec(http("Login")
           .post("/api/auth/login")
           .header("Content-Type", "text/plain")
