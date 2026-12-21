@@ -8,13 +8,14 @@ import io.gatling.javaapi.http.*;
 
 public class ResourcesSimulation extends Simulation {
 
-  HttpProtocolBuilder protocol = Protocols.SHOPLITE;
+  HttpProtocolBuilder protocol = Protocols.SHOPLITE.inferHtmlResources();
 
   ScenarioBuilder scn = scenario("Page and searches")
       .exec(http("Login page").get("/shop/login"))
-      .exec(http("Search shoe").get("/api/products").queryParam("q", "shoe"))
-      .exec(http("Search mug").get("/api/products").queryParam("q", "mug"))
-      .exec(http("Search shirt").get("/api/products").queryParam("q", "shirt"));
+      .exec(httpConcurrentRequests(
+          http("Search shoe").get("/api/products").queryParam("q", "shoe"),
+          http("Search mug").get("/api/products").queryParam("q", "mug"),
+          http("Search shirt").get("/api/products").queryParam("q", "shirt")));
 
   {
     setUp(scn.injectOpen(atOnceUsers(1))).protocols(protocol);
