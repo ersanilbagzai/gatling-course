@@ -16,8 +16,8 @@
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
     <!-- Lecture 13.5: gRPC. grpc-java and protobuf versions match what gatling-grpc-java 3.17.0 brings -->
-    <grpc.version>1.85.1</grpc.version>
-    <protobuf.version>4.36.2</protobuf.version>
+    <grpc.version>1.86.0</grpc.version>
+    <protobuf.version>4.37.0</protobuf.version>
     <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
   </properties>
 
