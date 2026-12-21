@@ -59,6 +59,6 @@ public class CheckoutFromScalaSimulation extends Simulation {
     setUp(scn.injectOpen(rampUsers(5).during(5)))
         .protocols(httpProtocol)
         // Scala: global.failedRequests.percent.lt(1)  ->  every step is a method call, and 1.0 is a double
-        .assertions(global().failedRequests().percent().lt(1.0));
+        .slos(slo.requests().errorRatio().lt(1.0));
   }
 }

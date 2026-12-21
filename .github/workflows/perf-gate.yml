@@ -1,6 +1,6 @@
 # Lecture 16.3: the checkout quality gate in GitHub Actions.
 # It starts ShopLite inside the job, runs CheckoutGateSimulation against it,
-# keeps the HTML report, and goes red when an assertion is false.
+# keeps the HTML report, and goes red when an SLO is missed.
 name: Performance gate
 
 on:
@@ -132,7 +132,7 @@ jobs:
             -Dprofile=smoke -Dgatling.conf.file=gatling-ci.conf \
             -Dgatling.runDescription="PR smoke, commit ${GITHUB_SHA::7}, pod $APP_CPUS CPU" \
             | tee target/smoke.log
-          # A run stopped at the lab ceiling (more than 27 shoppers at once) is red, whatever the assertions say
+          # A run stopped at the lab ceiling (more than 27 shoppers at once) is red, whatever the SLOs say
           if grep -q "LAB CEILING" target/smoke.log; then exit 1; fi
 
       - name: Keep the reports

@@ -57,6 +57,6 @@ public class ParallelScenariosSimulation extends Simulation {
             .protocols(Protocols.SHOPLITE),
         webShopper.injectOpen(constantUsersPerSec(WEB_RATE).during(DURATION))
             .protocols(browser))
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

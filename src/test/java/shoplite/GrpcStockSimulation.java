@@ -54,6 +54,6 @@ public class GrpcStockSimulation extends Simulation {
   {
     setUp(scn.injectOpen(atOnceUsers(USERS)))
         .protocols(grpcProtocol)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

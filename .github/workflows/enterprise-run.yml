@@ -43,7 +43,7 @@ jobs:
         run: ./mvnw -B gatling:enterpriseDeploy -Dgatling.enterprise.validateSimulationId="$SIMULATION_ID"
 
       # Start the test, print a summary every few seconds, wait for the end,
-      # and fail this step if the run fails (failed assertions included)
+      # and fail this step if the run fails (missed SLOs included)
       - name: Run on Gatling Enterprise
         id: enterprise
         uses: gatling/enterprise-action@v1

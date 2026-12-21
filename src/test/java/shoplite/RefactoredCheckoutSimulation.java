@@ -32,6 +32,6 @@ public class RefactoredCheckoutSimulation extends Simulation {
         checkout.injectOpen(atOnceUsers(Math.min(Settings.USERS, shoppers.recordsCount())));
     setUp(Settings.NO_PAUSES ? shoppersArrive.disablePauses() : shoppersArrive)
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

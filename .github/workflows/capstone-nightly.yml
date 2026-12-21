@@ -73,7 +73,7 @@ jobs:
             -Dprofile=load -Dmultiplier="$MULTIPLIER" -Dgatling.conf.file=gatling-ci.conf \
             -Dgatling.runDescription="Nightly $GITHUB_RUN_NUMBER, ${GITHUB_SHA::7}, ${MULTIPLIER}x, pod ${APP_CPUS} CPU" \
             | tee target/load.log
-          # A run stopped at the lab ceiling (more than 27 shoppers at once) is red, whatever the assertions say
+          # A run stopped at the lab ceiling (more than 27 shoppers at once) is red, whatever the SLOs say
           if grep -q "LAB CEILING" target/load.log; then exit 1; fi
 
       - name: Keep the reports and the pod's CPU throttling

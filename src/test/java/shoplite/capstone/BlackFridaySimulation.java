@@ -50,15 +50,15 @@ public class BlackFridaySimulation extends Simulation {
 
     if (Workload.PROFILE.equals("debug")) {
       // Every journey once, as fast as possible: any error is a script bug
-      setUp.disablePauses().assertions(global().failedRequests().count().is(0L));
+      setUp.disablePauses().slos(slo.requests().errorCount().is(0));
     } else if (!Workload.PROFILE.equals("stress")) {
       // The brief's target: p95 < 1 s for EVERY request (forAll, so a slow login cannot hide
       // behind fast product pages), checkout p95 < 800 ms, errors < 1%
-      setUp.assertions(
-          forAll().responseTime().percentile(95.0).lt(1000),
-          details("App buy", "Checkout").responseTime().percentile(95.0).lt(800),
-          details("Web buy", "Place order").responseTime().percentile(95.0).lt(800),
-          global().failedRequests().percent().lt(1.0));
+      setUp.slos(
+          slo.forEachRequest().responseTime().percentile(95.0).lt(1000),
+          slo.request("App buy", "Checkout").responseTime().percentile(95.0).lt(800),
+          slo.request("Web buy", "Place order").responseTime().percentile(95.0).lt(800),
+          slo.requests().errorRatio().lt(1.0));
     }
   }
 }

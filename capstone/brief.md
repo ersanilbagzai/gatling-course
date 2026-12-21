@@ -41,7 +41,7 @@ are documentation ranges, there are no user names, and the session ids are rando
 | # | Deliverable | Lecture |
 |---|---|---|
 | 1 | A workload model: sessions per second at peak and at 5 ×, journey mix, think time, concurrency, test data, each number traced to the data | 19.2 |
-| 2 | A Gatling suite for the four journeys: JWT login and API checkout, form login and CSRF checkout, correlation, unique accounts, open-model populations, the target as assertions, a debug profile | 19.3 |
+| 2 | A Gatling suite for the four journeys: JWT login and API checkout, form login and CSRF checkout, correlation, unique accounts, open-model populations, the target as SLOs, a debug profile | 19.3 |
 | 3 | Load, stress and soak runs on one production-sized pod, and the bottleneck you find, proved with the Gatling report and the server's metrics | 19.4 |
 | 4 | CI: a pull-request smoke test and a nightly Black Friday test in GitHub Actions, with proof that the gate goes red | 19.5 |
 | 5 | A one-page readiness report for me: verdict first | 19.6 |
