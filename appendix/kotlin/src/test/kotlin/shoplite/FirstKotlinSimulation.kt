@@ -39,6 +39,6 @@ class FirstKotlinSimulation : Simulation() {
     init {
         setUp(shopper.injectOpen(atOnceUsers(1)))
             .protocols(httpProtocol)
-            .assertions(global().failedRequests().count().shouldBe(0L))
+            .slos(slo.requests().errorCount().shouldBe(0.0))
     }
 }

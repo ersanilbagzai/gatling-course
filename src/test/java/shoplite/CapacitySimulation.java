@@ -28,6 +28,6 @@ public class CapacitySimulation extends Simulation {
   {
     setUp(browse.injectOpen(Settings.SHAPE.equals("spike") ? spike : stairs))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().percent().lt(1.0));
+        .slos(slo.requests().errorRatio().lt(1.0));
   }
 }

@@ -56,6 +56,6 @@ public class WorkloadModelSimulation extends Simulation {
             search.injectOpen(constantUsersPerSec(ARRIVALS * SEARCH).during(DURATION)),
             buy.injectOpen(constantUsersPerSec(ARRIVALS * BUY).during(DURATION)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

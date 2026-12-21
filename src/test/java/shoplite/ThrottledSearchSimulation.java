@@ -23,6 +23,6 @@ public class ThrottledSearchSimulation extends Simulation {
             holdFor(Settings.HOLD_SECONDS),
             jumpToRps(Settings.MAX_RPS / 2),
             holdFor(10))
-        .assertions(global().failedRequests().percent().lt(1.0));
+        .slos(slo.requests().errorRatio().lt(1.0));
   }
 }

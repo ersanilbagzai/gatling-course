@@ -24,6 +24,6 @@ class CheckoutJourneySimulation : Simulation() {
     init {
         setUp(journey.injectOpen(atOnceUsers(Settings.USERS)))
             .protocols(Protocols.SHOPLITE)
-            .assertions(global().failedRequests().count().shouldBe(0L))
+            .slos(slo.requests().errorCount().shouldBe(0.0))
     }
 }

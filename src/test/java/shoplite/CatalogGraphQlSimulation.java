@@ -44,6 +44,6 @@ public class CatalogGraphQlSimulation extends Simulation {
   {
     setUp(shopper.injectOpen(rampUsers(USERS).during(5)))
         .protocols(Protocols.SHOPLITE, graphQl)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

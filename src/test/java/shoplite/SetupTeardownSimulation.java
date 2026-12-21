@@ -86,6 +86,6 @@ public class SetupTeardownSimulation extends Simulation {
         seed.injectOpen(atOnceUsers(1))
             .andThen(shopper.injectOpen(constantUsersPerSec(RATE).during(DURATION))))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

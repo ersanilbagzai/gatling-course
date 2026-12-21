@@ -85,8 +85,8 @@ public class RestockSimulation extends Simulation {
                 merchant.injectOpen(atOnceUsers(1)),
                 shopper.injectOpen(rampUsers(SHOPPERS).during(SHOPPERS))))
         .protocols(Protocols.SHOPLITE)
-        .assertions(
-            global().failedRequests().count().is(0L),
-            details("Checkout").successfulRequests().count().is((long) SHOPPERS));
+        .slos(
+            slo.requests().errorCount().is(0),
+            slo.request("Checkout").successCount().is((long) SHOPPERS));
   }
 }

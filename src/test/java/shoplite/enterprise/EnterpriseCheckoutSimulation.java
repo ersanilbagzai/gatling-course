@@ -45,9 +45,9 @@ public class EnterpriseCheckoutSimulation extends Simulation {
     // Lecture 17.3: with several load generators, Gatling Enterprise splits this profile between them
     setUp(shopper.injectOpen(constantUsersPerSec(GateParams.RATE).during(GateParams.DURATION)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(
-            global().responseTime().percentile(95.0).lt(800),
-            global().failedRequests().percent().lt(1.0),
-            details("Buy", "Checkout").responseTime().percentile(95.0).lt(800));
+        .slos(
+            slo.requests().responseTime().percentile(95.0).lt(800),
+            slo.requests().errorRatio().lt(1.0),
+            slo.request("Buy", "Checkout").responseTime().percentile(95.0).lt(800));
   }
 }
