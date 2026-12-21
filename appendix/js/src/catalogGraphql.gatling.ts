@@ -1,9 +1,9 @@
-import { exec, getParameter, global, rampUsers, scenario, simulation } from "@gatling.io/core";
+import { exec, getParameter, rampUsers, scenario, simulation, slo } from "@gatling.io/core";
 import { graphql } from "@gatling.io/graphql";
 import { SEARCH_TERM } from "./config";
 import { shoplite } from "./protocols";
 
-// Appendix B.4: lecture 13.4's GraphQL catalogue in TypeScript (@gatling.io/graphql, since 3.16.1).
+// Appendix B.4: lecture 13.4's GraphQL catalogue in TypeScript (@gatling.io/graphql, since 3.17.0).
 // Community Edition: 5 users and 5 minutes at most, as in Java
 export default simulation((setUp) => {
   // gqlUsers=5 : GraphQL shoppers (default 5, the most the free edition allows). duration=20 : seconds of browsing
@@ -37,5 +37,5 @@ export default simulation((setUp) => {
 
   setUp(shopper.injectOpen(rampUsers(users).during(5)))
     .protocols(shoplite, graphQl)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

@@ -18,6 +18,6 @@ public class ClosedInjectionSimulation extends Simulation {
             rampConcurrentUsers(0).to(Settings.CONCURRENT).during(10),                 // 0 -> 10 inside, over 10 s
             constantConcurrentUsers(Settings.CONCURRENT).during(Settings.HOLD_SECONDS))) // 10 inside, for 20 s
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().percent().lt(1.0));
+        .slos(slo.requests().errorRatio().lt(1.0));
   }
 }

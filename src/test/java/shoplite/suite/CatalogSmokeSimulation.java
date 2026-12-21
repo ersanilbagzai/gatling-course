@@ -10,6 +10,6 @@ public class CatalogSmokeSimulation extends Simulation {
   {
     setUp(Journeys.CATALOG.injectOpen(constantUsersPerSec(1).during(10)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

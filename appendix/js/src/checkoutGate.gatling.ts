@@ -1,12 +1,10 @@
 import {
   constantUsersPerSec,
-  details,
-  forAll,
   getEnvironmentVariable,
   getParameter,
-  global,
   scenario,
-  simulation
+  simulation,
+  slo
 } from "@gatling.io/core";
 import * as chains from "./chains";
 import { shoplite } from "./protocols";
@@ -29,17 +27,17 @@ export default simulation((setUp) => {
 
   setUp(shopper.injectOpen(constantUsersPerSec(rate).during(duration)))
     .protocols(shoplite)
-    .assertions(
+    .slos(
       // Global: the whole run. In JavaScript every number is a number: 1 and 1.0 are the same
-      global().responseTime().percentile(95).lt(800),
-      global().failedRequests().percent().lt(1),
+      slo.requests().responseTime().percentile(95).lt(800),
+      slo.requests().errorRatio().lt(1),
       // forAll: the same rule for every request on its own, so one bad request cannot hide
-      forAll().failedRequests().percent().lt(1),
+      slo.forEachRequest().errorRatio().lt(1),
       // details: one request, by its path. Checkout sits inside the "Buy" group
-      details("Buy", "Checkout").responseTime().percentile(95).lt(800),
+      slo.request("Buy", "Checkout").responseTime().percentile(95).lt(800),
       // details: one group. Its time is the sum of its response times, without pauses
-      details("Buy").responseTime().percentile(95).lt(1500),
+      slo.group("Buy").activeTime().percentile(95).lt(1500),
       // Throughput: did we really send the load we planned? (about 6 requests per shopper)
-      global().requestsPerSec().gte(rate * 4)
+      slo.requests().throughput().gte(rate * 4)
     );
 });

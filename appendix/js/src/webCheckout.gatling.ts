@@ -1,4 +1,4 @@
-import { StringBody, atOnceUsers, css, global, jsonPath, scenario, simulation } from "@gatling.io/core";
+import { StringBody, atOnceUsers, css, jsonPath, scenario, simulation, slo } from "@gatling.io/core";
 import { http } from "@gatling.io/http";
 import { PASSWORD } from "./config";
 import { shoplite } from "./protocols";
@@ -72,5 +72,5 @@ export default simulation((setUp) => {
 
   setUp(webShopper.injectOpen(atOnceUsers(1)))
     .protocols(shoplite)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

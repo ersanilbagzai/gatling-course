@@ -51,6 +51,6 @@ public class SupportChatSimulation extends Simulation {
   {
     setUp(chat.injectOpen(constantUsersPerSec(CHAT_RATE).during(DURATION)))
         .protocols(chatProtocol)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

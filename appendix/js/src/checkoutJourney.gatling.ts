@@ -1,4 +1,4 @@
-import { atOnceUsers, global, scenario, simulation } from "@gatling.io/core";
+import { atOnceUsers, scenario, simulation, slo } from "@gatling.io/core";
 import * as chains from "./chains";
 import { USERS } from "./config";
 import { shoplite } from "./protocols";
@@ -16,5 +16,5 @@ export default simulation((setUp) => {
 
   setUp(journey.injectOpen(atOnceUsers(USERS)))
     .protocols(shoplite)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

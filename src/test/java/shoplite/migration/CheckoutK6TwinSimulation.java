@@ -24,8 +24,8 @@ public class CheckoutK6TwinSimulation extends Simulation {
     setUp(shoppers.injectOpen(constantUsersPerSec(1).during(30)))
         .protocols(Protocols.SHOPLITE)
         // The same pass marks as the k6 thresholds
-        .assertions(
-            details("Buy", "Checkout").responseTime().percentile(95.0).lt(800),
-            global().failedRequests().percent().lt(1.0));
+        .slos(
+            slo.request("Buy", "Checkout").responseTime().percentile(95.0).lt(800),
+            slo.requests().errorRatio().lt(1.0));
   }
 }

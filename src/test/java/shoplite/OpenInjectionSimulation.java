@@ -23,6 +23,6 @@ public class OpenInjectionSimulation extends Simulation {
             // (5 + 10) / 2 x 20 s = 150 users: the area under the ramp
             rampUsersPerSec(Settings.ARRIVAL_RATE).to(Settings.PEAK_RATE).during(Settings.RAMP_SECONDS)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().percent().lt(1.0));
+        .slos(slo.requests().errorRatio().lt(1.0));
   }
 }

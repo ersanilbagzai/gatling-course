@@ -49,8 +49,8 @@ public class OrderTrackingSimulation extends Simulation {
   {
     setUp(tracker.injectOpen(constantUsersPerSec(RATE).during(DURATION)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(
-            global().failedRequests().count().is(0L),
-            details("Checkout").successfulRequests().count().is((long) (RATE * DURATION)));
+        .slos(
+            slo.requests().errorCount().is(0),
+            slo.request("Checkout").successCount().is((long) (RATE * DURATION)));
   }
 }

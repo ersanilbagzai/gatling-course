@@ -1,4 +1,4 @@
-import { constantUsersPerSec, details, getParameter, global, jsonPath, scenario, simulation } from "@gatling.io/core";
+import { constantUsersPerSec, getParameter, jsonPath, scenario, simulation, slo } from "@gatling.io/core";
 import { sse } from "@gatling.io/http";
 import * as chains from "./chains";
 import { shoplite } from "./protocols";
@@ -27,8 +27,8 @@ export default simulation((setUp) => {
 
   setUp(tracker.injectOpen(constantUsersPerSec(rate).during(duration)))
     .protocols(shoplite)
-    .assertions(
-      global().failedRequests().count().is(0),
-      details("Checkout").successfulRequests().count().is(Math.round(rate * duration))
+    .slos(
+      slo.requests().errorCount().is(0),
+      slo.request("Checkout").successCount().is(Math.round(rate * duration))
     );
 });

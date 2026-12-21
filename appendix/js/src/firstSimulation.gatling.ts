@@ -1,4 +1,4 @@
-import { atOnceUsers, getEnvironmentVariable, getParameter, global, jsonPath, scenario, simulation } from "@gatling.io/core";
+import { atOnceUsers, getEnvironmentVariable, getParameter, jsonPath, scenario, simulation, slo } from "@gatling.io/core";
 import { http, status } from "@gatling.io/http";
 
 // Appendix B.1: lecture 2.3's first simulation, in TypeScript
@@ -27,5 +27,5 @@ export default simulation((setUp) => {
 
   setUp(shopper.injectOpen(atOnceUsers(1)))
     .protocols(httpProtocol)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

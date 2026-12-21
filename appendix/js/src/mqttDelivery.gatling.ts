@@ -1,4 +1,4 @@
-import { StringBody, getParameter, global, jsonPath, rampUsers, scenario, simulation } from "@gatling.io/core";
+import { StringBody, getParameter, jsonPath, rampUsers, scenario, simulation, slo } from "@gatling.io/core";
 import { mqtt } from "@gatling.io/mqtt";
 
 // Appendix B.4: lecture 13.6's delivery vans over MQTT, in TypeScript (@gatling.io/mqtt).
@@ -28,5 +28,5 @@ export default simulation((setUp) => {
 
   setUp(van.injectOpen(rampUsers(users).during(users)))
     .protocols(mqttProtocol)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

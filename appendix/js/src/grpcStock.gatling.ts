@@ -1,4 +1,4 @@
-import { Session, atOnceUsers, getParameter, global, scenario, simulation } from "@gatling.io/core";
+import { Session, atOnceUsers, getParameter, scenario, simulation, slo } from "@gatling.io/core";
 import { grpc, response, statusCode } from "@gatling.io/grpc";
 
 // Appendix B.4: lecture 13.5's stock checker over gRPC, in TypeScript (@gatling.io/grpc).
@@ -42,5 +42,5 @@ export default simulation((setUp) => {
 
   setUp(checker.injectOpen(atOnceUsers(users)))
     .protocols(grpcProtocol)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

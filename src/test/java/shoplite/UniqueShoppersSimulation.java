@@ -38,6 +38,6 @@ public class UniqueShoppersSimulation extends Simulation {
     // About 10 shoppers per second: 10 shoppers take 1 s, 1,000 take 100 s
     setUp(shoppers.injectOpen(rampUsers(Settings.SHOPPERS).during(Math.max(1, Settings.SHOPPERS / 10))))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

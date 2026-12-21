@@ -12,6 +12,6 @@ public class ShopSuiteSimulation extends Simulation {
         Journeys.CATALOG.injectOpen(constantUsersPerSec(1).during(10)),
         Journeys.CHECKOUT.injectOpen(constantUsersPerSec(1).during(10)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

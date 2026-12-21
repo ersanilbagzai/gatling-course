@@ -1,4 +1,4 @@
-import { arrayFeeder, atOnceUsers, csv, global, jsonFile, jsonPath, scenario, simulation } from "@gatling.io/core";
+import { arrayFeeder, atOnceUsers, csv, jsonFile, jsonPath, scenario, simulation, slo } from "@gatling.io/core";
 import { http } from "@gatling.io/http";
 import * as api from "./endpoints";
 import * as chains from "./chains";
@@ -44,5 +44,5 @@ export default simulation((setUp) => {
   // Never start more users than the CSV has rows: the queue would run dry
   setUp(shopper.injectOpen(atOnceUsers(Math.min(USERS, users.recordsCount()))))
     .protocols(shoplite)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

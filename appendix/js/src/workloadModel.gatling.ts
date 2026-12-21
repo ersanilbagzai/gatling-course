@@ -1,4 +1,4 @@
-import { constantUsersPerSec, exec, getParameter, global, scenario, simulation } from "@gatling.io/core";
+import { constantUsersPerSec, exec, getParameter, scenario, simulation, slo } from "@gatling.io/core";
 import * as api from "./endpoints";
 import * as chains from "./chains";
 import { shoplite } from "./protocols";
@@ -46,5 +46,5 @@ export default simulation((setUp) => {
     buy.injectOpen(constantUsersPerSec(arrivals * BUY).during(duration))
   )
     .protocols(shoplite)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

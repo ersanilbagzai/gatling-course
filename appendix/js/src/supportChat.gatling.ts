@@ -1,4 +1,4 @@
-import { constantUsersPerSec, exec, getParameter, global, jsonPath, pause, scenario, simulation } from "@gatling.io/core";
+import { constantUsersPerSec, exec, getParameter, jsonPath, pause, scenario, simulation, slo } from "@gatling.io/core";
 import { ws } from "@gatling.io/http";
 import * as api from "./endpoints";
 import { BASE_URL } from "./config";
@@ -43,5 +43,5 @@ export default simulation((setUp) => {
 
   setUp(chat.injectOpen(constantUsersPerSec(chatRate).during(duration)))
     .protocols(chatProtocol)
-    .assertions(global().failedRequests().count().is(0));
+    .slos(slo.requests().errorCount().is(0));
 });

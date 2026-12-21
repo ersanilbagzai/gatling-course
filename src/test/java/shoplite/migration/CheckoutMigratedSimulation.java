@@ -58,8 +58,8 @@ public class CheckoutMigratedSimulation extends Simulation {
         // Rework 5: the course's shared protocol (-DbaseUrl, SHOPLITE_URL, default localhost:8080)
         .protocols(Protocols.SHOPLITE)
         // Rework 6: JMeter's listeners become the HTML report; the pass marks become assertions
-        .assertions(
-            details("Buy", "Checkout").responseTime().percentile(95.0).lt(800),
-            global().failedRequests().percent().lt(1.0));
+        .slos(
+            slo.request("Buy", "Checkout").responseTime().percentile(95.0).lt(800),
+            slo.requests().errorRatio().lt(1.0));
   }
 }
