@@ -61,6 +61,6 @@ public class JmsStockSimulation extends Simulation {
   {
     setUp(scn.injectOpen(constantUsersPerSec(RATE).during(DURATION)))
         .protocols(jmsProtocol)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

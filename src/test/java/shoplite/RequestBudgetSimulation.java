@@ -29,6 +29,6 @@ public class RequestBudgetSimulation extends Simulation {
         .protocols(Protocols.SHOPLITE)
         .maxDuration(Duration.ofSeconds(MAX_SECONDS))
         // Exactly the budget, or the build fails (a cut-short run must not pass)
-        .assertions(global().allRequests().count().is(BUDGET));
+        .slos(slo.requests().count().is(BUDGET));
   }
 }

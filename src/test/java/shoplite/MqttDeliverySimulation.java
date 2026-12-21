@@ -33,6 +33,6 @@ public class MqttDeliverySimulation extends Simulation {
   {
     setUp(scn.injectOpen(rampUsers(USERS).during(USERS)))
         .protocols(mqttProtocol)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }

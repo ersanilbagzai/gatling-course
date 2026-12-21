@@ -1,8 +1,8 @@
 // Appendix D.1: the same ShopLite simulations, built and run by Gradle instead of Maven
 plugins {
   id 'java'
-  // The Gatling plugin for Gradle. Its version is the Gatling version (3.16.1)
-  id 'io.gatling.gradle' version '3.16.1'
+  // The Gatling plugin for Gradle. Its version is the Gatling version (3.17.0)
+  id 'io.gatling.gradle' version '3.17.0'
 }
 
 repositories {
@@ -30,7 +30,7 @@ sourceSets {
 
 gatling {
   // Setting jvmArgs REPLACES the plugin's defaults, so we repeat them all and change only -Xmx (1G -> 2G).
-  // This list is what plugin 3.16.1 really passes (seen with --debug); the docs page shows an older one
+  // This list is what plugin 3.17.0 really passes (seen with --debug); the docs page shows an older one
   jvmArgs = [
       '-XX:+HeapDumpOnOutOfMemoryError',
       '-XX:MaxInlineLevel=20',

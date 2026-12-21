@@ -20,6 +20,6 @@ public class GeneratorHealthSimulation extends Simulation {
   {
     setUp(browse.injectOpen(constantUsersPerSec(RATE).during(DURATION)))
         .protocols(Protocols.SHOPLITE)
-        .assertions(global().failedRequests().percent().lt(1.0));
+        .slos(slo.requests().errorRatio().lt(1.0));
   }
 }

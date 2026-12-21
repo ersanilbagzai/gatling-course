@@ -58,6 +58,6 @@ public class KafkaOrdersSimulation extends Simulation {
   {
     setUp(scn.injectOpen(rampUsers(USERS).during(USERS)))
         .protocols(kafkaProtocol)
-        .assertions(global().failedRequests().count().is(0L));
+        .slos(slo.requests().errorCount().is(0));
   }
 }
