@@ -21,16 +21,7 @@ Read the `Java version` line: it must be 11 or newer.
 
 ## Run a simulation
 
-Get ShopLite from https://github.com/ersanilbagzai/shoplite and start it first
-(lecture 0.4):
-
-```bash
-git clone https://github.com/ersanilbagzai/shoplite.git
-cd shoplite
-./mvnw spring-boot:run
-```
-
-Then, in another terminal, check that it is really ShopLite
+Start ShopLite first (lecture 0.4), then check that it is really ShopLite
 on port 8080:
 
 ```bash
