@@ -22,6 +22,10 @@ public class CheckoutGateSimulation extends Simulation {
         .protocols(Protocols.SHOPLITE)
         .slos(
             slo.requests().responseTime().percentile(95.0).lt(800),
-            slo.requests().errorRatio().lt(1.0));
+            slo.requests().errorRatio().lt(1.0),
+            // The promise: 95% of checkouts under 800 ms. Group name first, then request name
+            slo.request("Buy", "Checkout").responseTime().percentile(95.0).lt(800),
+            // The early warning: about 10 times a healthy checkout on this machine
+            slo.request("Buy", "Checkout").responseTime().percentile(95.0).lt(150));
   }
 }
