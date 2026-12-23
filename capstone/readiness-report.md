@@ -55,6 +55,6 @@ every request p95 < 1 s, checkout (app and web site) p95 < 800 ms, errors < 1 %.
    `-XX:ActiveProcessorCount=2`. Owner: QA, by 25 November.
 3. Later: cut login cost (keep sessions alive with refresh tokens instead of new logins). Owner: mobile team.
 
-Appendix: (course lab: the runs were recorded on 14 December 2026) Gatling 3.16.1, `shoplite.capstone.BlackFridaySimulation` at tag `s19-06-end`, runs k050d
+Appendix: (course lab: the runs were recorded on 14 December 2026) Gatling 3.16.1, `shoplite.capstone.BlackFridaySimulation` at tag `v3-20-04-end`, runs k050d
 (500m) and k100d (1 CPU) with the nightly job's load step, k100-stress, p10-soak; pod: `capstone/staging.compose.yaml`;
 CI: `.github/workflows/capstone-nightly.yml`, `perf-gate.yml` job `capstone-smoke`.
