@@ -4,50 +4,68 @@ import static io.gatling.javaapi.core.CoreDsl.*;
 import static io.gatling.javaapi.http.HttpDsl.*;
 
 import io.gatling.javaapi.core.*;
-import io.gatling.javaapi.http.*;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
 import shoplite.chains.Cart;
 import shoplite.chains.Checkout;
 import shoplite.endpoints.ApiEndpoints;
 
+/** Exercise solution: a merchant restocks while shoppers buy. */
 public class RestockSimulation extends Simulation {
 
-  static final int SHOPPERS = 12;  // one shopper per second
-  static final int UNITS = 3;      // every listed product comes with 3 units
-  static final int RESTOCKS = 3;   // the merchant restocks 3 times
+  // -Dshoppers=12 : shoppers arriving over 12 seconds, one a second (default 12)
+  static final int SHOPPERS = Integer.getInteger("shoppers", 12);
+
+  // Every product the merchant lists comes with 3 units
+  static final int UNITS = 3;
+
+  // The merchant restocks 3 times, every 4 seconds
+  static final int RESTOCKS = 3;
 
   // The shelf: one entry per unit. ONE object, shared by all three scenarios
   static final SharedQueueBuilder SHELF = sharedQueue("shelf");
 
-  // Written by many users at once, so it must be thread-safe
+  // Plain Java counter, written by many users at once: thread-safe
   static final AtomicInteger SOLD = new AtomicInteger();
 
-  // Lists one new product, then puts its 3 units on the shelf
+  // Before the first user and after the last one: a clean ShopLite
+  @Override
+  public void before() {
+    System.out.println("before(): " + SetupTeardownSimulation.resetShopLite());
+  }
+
+  @Override
+  public void after() {
+    System.out.println("after(): " + SOLD.get() + " units sold, "
+        + SetupTeardownSimulation.resetShopLite());
+  }
+
+  // Lists one new product and puts its 3 units on the shelf
   ChainBuilder listProduct =
-      exec(http("Create product")
+      exec(counter("batch").startingAt(1))
+          .exec(http("Create product")
               .post("/api/products")
               .header("Authorization", "Bearer #{token}")
-              .body(StringBody("{\"name\":\"Restock Mug\",\"category\":\"Mugs\",\"price\":9.99,\"stock\":3}"))
-              .asJson()
+              .body(StringBody("{\"name\":\"Restock #{batch}\",\"category\":\"Mugs\","
+                  + "\"price\":9.99,\"stock\":" + UNITS + "}")).asJson()
               .check(status().is(201), jsonPath("$.id").saveAs("newId")))
           .repeat(UNITS).on(exec(SHELF.put("#{newId}")));
 
-  // Setup step: open the shop with 3 units on the shelf
+  // Setup step: open the shop with one product (3 units) on the shelf
   ScenarioBuilder seed = scenario("Seed shelf")
       .exec(session -> session.set("username", "user1991"))
       .exec(ApiEndpoints.login)
       .exec(listProduct);
 
-  // Restocks every 4 seconds
+  // The merchant restocks every 4 seconds
   ScenarioBuilder merchant = scenario("Merchant")
       .exec(session -> session.set("username", "user1992"))
       .exec(ApiEndpoints.login)
       .repeat(RESTOCKS).on(pause(4).exec(listProduct));
 
-  // Takes one unit (waits up to 10 seconds for a restock), then buys it
+  // Shoppers take one unit from the shelf (waiting up to 10 s for a restock), then buy it
   ScenarioBuilder shopper = scenario("Shopper")
-      .exec(counter("shopperNo").startingAt(1))
+      .exec(counter("shopperNo").startingAt(1).upTo(1991))
       .exec(session -> session.set("username", String.format("user%04d", session.getInt("shopperNo"))))
       .exec(ApiEndpoints.login)
       .exitHereIfFailed()
@@ -59,15 +77,10 @@ public class RestockSimulation extends Simulation {
         return session;
       });
 
-  @Override
-  public void after() {
-    System.out.println("Units sold: " + SOLD.get());
-  }
-
   {
+    // Seed first; when it is done, the merchant and the shoppers run together
     setUp(
         seed.injectOpen(atOnceUsers(1))
-            // First the seed. When it has finished, the merchant and the shoppers run together
             .andThen(
                 merchant.injectOpen(atOnceUsers(1)),
                 shopper.injectOpen(rampUsers(SHOPPERS).during(SHOPPERS))))

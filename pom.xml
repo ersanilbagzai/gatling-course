@@ -15,6 +15,10 @@
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+    <!-- gRPC. grpc-java and protobuf versions match what gatling-grpc-java 3.17.0 brings -->
+    <grpc.version>1.86.0</grpc.version>
+    <protobuf.version>4.37.0</protobuf.version>
+    <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
   </properties>
 
   <dependencies>
@@ -36,6 +40,40 @@
       <version>2.5.252</version>
       <scope>test</scope>
     </dependency>
+    <!-- The GraphQL SDK, an add-on (free edition: 5 users, 5 minutes) -->
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-graphql-java</artifactId>
+      <version>3.17.0</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- The gRPC plugin (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-grpc-java</artifactId>
+      <version>3.17.0</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- The ActiveMQ client, plus an in-memory broker for runs without Docker (JMS itself ships with gatling-charts-highcharts) -->
+    <dependency>
+      <groupId>org.apache.activemq</groupId>
+      <artifactId>activemq-broker</artifactId>
+      <version>6.4.0</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- The Kafka and MQTT plugins (Gatling Enterprise Component License: 5 users, 5 minutes on Community Edition) -->
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-kafka-java</artifactId>
+      <version>3.17.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-mqtt-java</artifactId>
+      <version>3.17.0</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -52,6 +90,31 @@
         <artifactId>maven-jar-plugin</artifactId>
         <version>${maven-jar-plugin.version}</version>
       </plugin>
+      <!-- Turns src/test/protobuf/*.proto into Java classes before the tests compile -->
+      <plugin>
+        <groupId>io.github.ascopes</groupId>
+        <artifactId>protobuf-maven-plugin</artifactId>
+        <version>${protobuf-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>generate-test</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <protoc>${protobuf.version}</protoc>
+          <plugins>
+            <plugin kind="binary-maven">
+              <groupId>io.grpc</groupId>
+              <artifactId>protoc-gen-grpc-java</artifactId>
+              <version>${grpc.version}</version>
+              <!-- Avoid dependency on javax.annotation-api -->
+              <options>@generated=omit</options>
+            </plugin>
+          </plugins>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>io.gatling</groupId>
         <artifactId>gatling-maven-plugin</artifactId>
@@ -63,6 +126,27 @@
             <jvmArg>-Xmx2G</jvmArg>
           </jvmArgs>
         </configuration>
+        <!-- "./mvnw verify" runs these simulations one after the other, one report each -->
+        <executions>
+          <execution>
+            <id>catalog-smoke</id>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <simulationClass>shoplite.suite.CatalogSmokeSimulation</simulationClass>
+            </configuration>
+          </execution>
+          <execution>
+            <id>checkout-smoke</id>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <simulationClass>shoplite.suite.CheckoutSmokeSimulation</simulationClass>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
