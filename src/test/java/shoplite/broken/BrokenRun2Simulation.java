@@ -4,13 +4,12 @@ import static io.gatling.javaapi.core.CoreDsl.*;
 import static io.gatling.javaapi.http.HttpDsl.*;
 
 import io.gatling.javaapi.core.*;
-import io.gatling.javaapi.http.*;
 import shoplite.Protocols;
 
-/** Complaint: "Green today, but at the full rate it dies with: Address already in use." */
+/** Broken run 2: "Green today, but the full-rate run dies with Address already in use." */
 public class BrokenRun2Simulation extends Simulation {
 
-  // A partner's server reads 6 product prices at once, many times a second
+  // A partner price-comparison server syncs 6 product prices at once, many times a second
   ScenarioBuilder partnerSync = scenario("Partner sync")
       .exec(http("Sync product 1").get("/api/products/1")
           .resources(
@@ -21,6 +20,6 @@ public class BrokenRun2Simulation extends Simulation {
               http("Sync product 6").get("/api/products/6")));
 
   {
-    setUp(partnerSync.injectOpen(constantUsersPerSec(10).during(30))).protocols(Protocols.SHOPLITE);
+    setUp(partnerSync.injectOpen(constantUsersPerSec(10).during(30))).protocols(Protocols.SHOPLITE.shareConnections());
   }
 }
