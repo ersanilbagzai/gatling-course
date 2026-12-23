@@ -4,7 +4,7 @@ import static io.gatling.javaapi.core.CoreDsl.*;
 import static io.gatling.javaapi.http.HttpDsl.*;
 
 import io.gatling.javaapi.core.*;
-import io.gatling.javaapi.http.*;
+import io.gatling.javaapi.http.HttpRequestActionBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import shoplite.chains.Auth;
@@ -16,7 +16,7 @@ public class OrderHistorySimulation extends Simulation {
   static final int ORDERS = 5;     // each shopper places 5 orders
   static final int PAGE_SIZE = 2;  // so the history has 3 pages: 2 + 2 + 1
 
-  // Reads #{token} and #{page}. Saves this page's ids, the total, and "is this the last page?"
+  // Reads #{token} and #{page}. Saves this page's ids, the total, and whether it is the last page
   HttpRequestActionBuilder historyPage = http("Order history")
       .get("/api/orders")
       .queryParam("page", "#{page}")
@@ -27,23 +27,23 @@ public class OrderHistorySimulation extends Simulation {
           jsonPath("$.totalElements").ofInt().saveAs("total"),
           jsonPath("$.last").ofBoolean().saveAs("lastPage"));
 
-  // Adds this page's ids to everything read so far
+  // Add this page's ids to the list of everything read so far
   ChainBuilder collect = exec(session -> {
     List<String> all = new ArrayList<>(session.getList("historyIds"));
     all.addAll(session.getList("pageIds"));
     return session.set("historyIds", all);
   });
 
-  // The counter "page" goes 0, 1, 2 ... until ShopLite says: this was the last page
+  // Keep paging until ShopLite says this was the last page (the 7.2 pattern)
   ChainBuilder readWholeHistory =
       exec(session -> session.set("lastPage", false).set("historyIds", List.of()))
           .asLongAs(session -> !session.getBoolean("lastPage"), "page").on(
               exec(historyPage).exitHereIfFailed().exec(collect));
 
   ScenarioBuilder history = scenario("Order history")
-      // Each virtual user logs in with its own account and gets its own token
       .exec(Auth.login)
       .exitHereIfFailed()
+      // Place ORDERS orders, each with one item: the product with my user number
       .exec(session -> session.set("productId", session.userId()))
       .repeat(ORDERS).on(exec(ApiEndpoints.addToCart, ApiEndpoints.checkout))
       .exec(readWholeHistory)

@@ -45,11 +45,6 @@ public final class WebEndpoints {
       .formParam("_csrf", "#{csrf}")
       .check(css("h1").is("Your cart"));
 
-  // The cart page: a header row plus one row per product, so two products = 3 rows
-  public static final HttpRequestActionBuilder cartPage = http("Cart page")
-      .get("/shop/cart")
-      .check(css("table tr").count().is(3));
-
   // Saves cartId and a fresh csrf
   public static final HttpRequestActionBuilder checkoutPage = http("Checkout page")
       .get("/shop/checkout")
