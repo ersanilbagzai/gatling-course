@@ -1,0 +1,47 @@
+# The same quality gate as .github/workflows/perf-gate.yml, in GitLab CI.
+# Set SHOPLITE_GIT_URL in Settings > CI/CD > Variables (the clone URL of your ShopLite repository).
+stages:
+  - perf
+
+perf-gate:
+  stage: perf
+  image: eclipse-temurin:25-jdk
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  variables:
+    # Read by GateParams and Protocols. Change them in "Run pipeline" for a bigger run
+    GATE_RATE: "1.5"
+    GATE_DURATION: "30"
+    SLOW_SEARCH_MS: "0"
+    SHOPLITE_URL: "http://localhost:8080"
+    # Keep Maven's downloads inside the project folder, so the cache can save them
+    MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+    MAVEN_USER_HOME: "$CI_PROJECT_DIR/.m2"
+  cache:
+    key:
+      files:
+        - pom.xml
+    paths:
+      - .m2/
+  before_script:
+    # The Temurin image has Java but no git and no curl
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git curl > /dev/null
+  script:
+    - git clone --depth 1 "$SHOPLITE_GIT_URL" shoplite
+    - (cd shoplite && ./mvnw -B -q package -DskipTests)
+    - nohup java -jar shoplite/target/shoplite-1.0.0.jar --shoplite.bottleneck.slow-search-ms="$SLOW_SEARCH_MS" > shoplite.log 2>&1 &
+    - for i in $(seq 1 60); do curl -sf "$SHOPLITE_URL/actuator/health" | grep -q '"UP"' && break; sleep 2; done
+    - curl -sf "$SHOPLITE_URL/actuator/health" > /dev/null
+    - >
+      ./mvnw -B gatling:test
+      -Dgatling.simulationClass=shoplite.ci.CheckoutGateSimulation
+      -Dgatling.conf.file=gatling-ci.conf
+      -Dgatling.runDescription="GitLab pipeline $CI_PIPELINE_ID, commit $CI_COMMIT_SHORT_SHA, $GATE_RATE/s for $GATE_DURATION s, slow search $SLOW_SEARCH_MS ms"
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    expose_as: Gatling report
+    paths:
+      - target/gatling
+      - shoplite.log

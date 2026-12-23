@@ -1,0 +1,122 @@
+name: Performance gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      slow_search_ms:
+        description: Extra milliseconds on every search (1000 = miss the target)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GATE_RATE: "1.5"
+      GATE_DURATION: "30"
+      SLOW_SEARCH_MS: ${{ inputs.slow_search_ms || '0' }}
+      SHOPLITE_URL: http://localhost:8080
+    steps:
+      - name: Get the Gatling project
+        uses: actions/checkout@v7
+
+      - name: Get ShopLite
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ vars.SHOPLITE_REPOSITORY }}
+          path: shoplite
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Start ShopLite with Docker Compose
+        run: docker compose -f shoplite/compose.yaml -f ci/shoplite.compose.yaml up -d --build app
+
+      - name: Wait until a login works
+        run: ci/wait-for-shoplite.sh
+
+      - name: Run the quality gate
+        run: >
+          ./mvnw -B gatling:test
+          -Dgatling.simulationClass=shoplite.ci.CheckoutGateSimulation
+          -Dgatling.runDescription="GitHub run $GITHUB_RUN_NUMBER, commit ${GITHUB_SHA::7}"
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: gatling-report-${{ github.run_number }}
+          path: target/gatling/
+          retention-days: 14
+
+  # The capstone smoke test, next to the checkout gate. Every journey once (debug
+  # profile: any error fails), then normal peak traffic (1x) for 30 s against one pod of the size
+  # we will run on Black Friday. Red = this pull request broke a journey or today's peak.
+  capstone-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SHOPLITE: ${{ github.workspace }}/shoplite
+      SHOPLITE_URL: http://localhost:8080
+      APP_CPUS: "1.0"
+    steps:
+      - name: Check out the Gatling project
+        uses: actions/checkout@v7
+
+      - name: Check out ShopLite
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ vars.SHOPLITE_REPOSITORY }}
+          path: shoplite
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build ShopLite and start it as one pod
+        run: |
+          (cd shoplite && ./mvnw -B -q package -DskipTests)
+          docker compose -f capstone/staging.compose.yaml up -d
+
+      - name: Wait until the last test account can log in
+        run: |
+          for i in $(seq 1 120); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
+              -d '{"username":"user2000","password":"shoplite"}' "$SHOPLITE_URL/api/auth/login")
+            [ "$code" = "200" ] && exit 0
+            sleep 2
+          done
+          docker compose -f capstone/staging.compose.yaml logs app; exit 1
+
+      - name: Every journey once, then normal peak for 30 s
+        # shell: bash adds pipefail, so a red Gatling run stays red through tee
+        shell: bash
+        run: |
+          ./mvnw -B gatling:test -Dgatling.simulationClass=shoplite.capstone.BlackFridaySimulation \
+            -Dprofile=debug -Dgatling.conf.file=gatling-ci.conf -Dgatling.runDescription="PR debug"
+          curl -s -X POST "$SHOPLITE_URL/api/admin/reset"
+          ./mvnw -B gatling:test -Dgatling.simulationClass=shoplite.capstone.BlackFridaySimulation \
+            -Dprofile=smoke -Dgatling.conf.file=gatling-ci.conf \
+            -Dgatling.runDescription="PR smoke, commit ${GITHUB_SHA::7}, pod $APP_CPUS CPU" \
+            | tee target/smoke.log
+          # A run stopped at the lab ceiling (more than 27 shoppers at once) is red, whatever the SLOs say
+          if grep -q "LAB CEILING" target/smoke.log; then exit 1; fi
+
+      - name: Keep the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: capstone-smoke-${{ github.run_number }}
+          path: target/gatling/
+          retention-days: 14

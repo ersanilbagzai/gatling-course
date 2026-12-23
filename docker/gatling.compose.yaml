@@ -1,0 +1,10 @@
+# Gatling in a container, on the same network as ShopLite. Build the image first, then from the course folder:
+#   docker compose -f $SHOPLITE/compose.yaml -f docker/gatling.compose.yaml run --rm gatling
+services:
+  gatling:
+    image: shoplite-gatling:1.0
+    profiles: ["load"]
+    environment:
+      SHOPLITE_URL: http://app:8080
+    cpus: 2
+    mem_limit: 3g

@@ -1,0 +1,8 @@
+# Load every dashboard JSON from /var/lib/grafana/dashboards into a "ShopLite" folder
+apiVersion: 1
+providers:
+  - name: ShopLite
+    folder: ShopLite
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

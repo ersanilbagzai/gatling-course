@@ -1,0 +1,5 @@
+# What "docker build -f docker/Dockerfile.gatling" never sends to Docker
+target
+.git
+baselines
+*.p12
