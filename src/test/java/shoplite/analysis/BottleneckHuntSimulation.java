@@ -15,8 +15,8 @@ import shoplite.endpoints.ApiEndpoints;
 /** One steady load that touches the shoe page, the product page and checkout. */
 public class BottleneckHuntSimulation extends Simulation {
 
-  // -Darrivals=4.5 : new shoppers per second, both journeys together (default 4.5 = 1.5 buyers per second)
-  static final double ARRIVALS = Double.parseDouble(System.getProperty("arrivals", "4.5"));
+  // -Darrivals=6 : new shoppers per second, both journeys together (default 6 = 2 buyers per second)
+  static final double ARRIVALS = Double.parseDouble(System.getProperty("arrivals", "6"));
 
   // -Dduration=30 : seconds of steady arrivals (default 30)
   static final int DURATION = Integer.getInteger("duration", 30);
@@ -40,7 +40,7 @@ public class BottleneckHuntSimulation extends Simulation {
       .exec(Cart.addProduct, Checkout.placeOrder);
 
   {
-    // 2 of every 3 shoppers only look, 1 in 3 buys (4.5 per second -> 1.5 checkouts per second)
+    // 2 of every 3 shoppers only look, 1 in 3 buys (6 per second -> 2 checkouts per second)
     setUp(
             lookers.injectOpen(constantUsersPerSec(ARRIVALS * 2 / 3).during(DURATION)),
             buyers.injectOpen(constantUsersPerSec(ARRIVALS / 3).during(DURATION)))

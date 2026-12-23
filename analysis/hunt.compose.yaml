@@ -11,7 +11,7 @@ services:
       # Product search loads each product's reviews with its own query (healthy: false)
       SHOPLITE_BOTTLENECK_NPLUSONE: ${N_PLUS_ONE:-true}
       # Megabytes of short-lived garbage per checkout (healthy: 0)
-      SHOPLITE_BOTTLENECK_GCPRESSUREMB: ${GC_MB:-32}
+      SHOPLITE_BOTTLENECK_GCPRESSUREMB: ${GC_MB:-96}
       # A small heap, like a 512 MB container, so garbage shows up quickly
       JAVA_TOOL_OPTIONS: -Xmx256m
 
