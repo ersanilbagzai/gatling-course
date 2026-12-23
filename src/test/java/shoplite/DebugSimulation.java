@@ -8,7 +8,7 @@ import io.gatling.javaapi.http.*;
 
 public class DebugSimulation extends Simulation {
 
-  // -Dusers=N sets the user count (default 1). Lecture 3.4
+  // -Dusers=N sets the user count (default 1)
   int users = Integer.getInteger("users", 1);
 
   HttpProtocolBuilder httpProtocol = http

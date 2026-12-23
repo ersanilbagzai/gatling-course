@@ -10,7 +10,7 @@ public class CorrelationSimulation extends Simulation {
 
   ScenarioBuilder scn = scenario("Web shop checkout")
       .exec(session -> session.set("username", "user0001"))
-      // 1. Log in with the form (lecture 4.5)
+      // 1. Log in with the form
       .exec(http("Login page").get("/shop/login")
           .check(css("input[name=_csrf]", "value").saveAs("csrf")))
       .exec(http("Form login").post("/shop/login")

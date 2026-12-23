@@ -24,6 +24,18 @@
       <version>${gatling.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>io.gatling</groupId>
+      <artifactId>gatling-jdbc-java</artifactId>
+      <version>3.17.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.5.252</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -46,6 +58,10 @@
         <version>${gatling-maven-plugin.version}</version>
         <configuration>
           <!-- Enterprise Cloud (https://cloud.gatling.io/) configuration reference: https://docs.gatling.io/reference/integrations/build-tools/maven-plugin/#running-your-simulations-on-gatling-enterprise-cloud -->
+          <!-- JVM options for the Gatling JVM (added after Gatling's defaults, so -Xmx2G wins over -Xmx1G) -->
+          <jvmArgs>
+            <jvmArg>-Xmx2G</jvmArg>
+          </jvmArgs>
         </configuration>
       </plugin>
     </plugins>

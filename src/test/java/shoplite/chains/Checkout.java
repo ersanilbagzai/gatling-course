@@ -8,7 +8,9 @@ import shoplite.endpoints.ApiEndpoints;
 /** Reads: token, cartId. Writes: orderId. */
 public final class Checkout {
 
-  // Reads: token, orderId. Other journeys can use it too
+  private Checkout() {}
+
+  // Reads: token, orderId. Also reused by the web journey
   public static final ChainBuilder verifyOrder = exec(ApiEndpoints.getOrder);
 
   // Place the order, then read it back

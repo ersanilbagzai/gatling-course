@@ -11,11 +11,9 @@ import shoplite.config.Settings;
 
 public class CheckoutJourneySimulation extends Simulation {
 
-  // One scenario = one virtual user's journey. All chains share its Session
+  // One scenario = one virtual user's journey. All four chains share its session
   ScenarioBuilder journey = scenario("Checkout journey")
-      .exec(Auth.login)
-      .group("Browse").on(Catalog.browse)
-      .group("Checkout").on(Cart.addProduct, Checkout.placeOrder);
+      .exec(Auth.login, Catalog.browse, Cart.addProduct, Checkout.placeOrder);
 
   {
     setUp(journey.injectOpen(atOnceUsers(Settings.USERS))).protocols(Protocols.SHOPLITE);

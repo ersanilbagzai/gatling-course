@@ -7,7 +7,7 @@ import io.gatling.javaapi.core.*;
 
 public class HttpDslSimulation extends Simulation {
 
-  // What one virtual user does (it grows in lectures 4.2 to 4.4)
+  // What one virtual user does
   ScenarioBuilder scn = scenario("HTTP DSL")
       .exec(http("Search shoes")
           .get("/api/products")

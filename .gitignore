@@ -1,2 +1,10 @@
 /target
 /.mvn/wrapper/*.jar
+# Keys made by mtls/make-certs.sh stay on your machine
+*.p12
+# Saved Gatling reports (keep them as CI artifacts or on a shared drive, not in git)
+/baselines/
+# JMeter, k6 and upgrade-lab results stay on your machine
+/migration/jmeter/out/
+/migration/k6/out/
+/migration/upgrade-lab/target/

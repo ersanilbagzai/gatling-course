@@ -6,9 +6,11 @@ import io.gatling.javaapi.http.*;
 
 public final class Protocols {
 
-  // One HTTP protocol, shared by every ShopLite simulation
+  // One HTTP protocol, shared by every ShopLite simulation.
+  // -DbaseUrl wins, then the SHOPLITE_URL environment variable (CI), then localhost:8080
   public static final HttpProtocolBuilder SHOPLITE = http
-      .baseUrl(System.getProperty("baseUrl", "http://localhost:8080"))
+      .baseUrl(System.getProperty("baseUrl",
+          System.getenv().getOrDefault("SHOPLITE_URL", "http://localhost:8080")))
       .acceptHeader("application/json")
       .userAgentHeader("ShopLite-Gatling-Course");
 }
