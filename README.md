@@ -6,8 +6,8 @@ Gatling's official Java Maven demo
 lecture at a time. Every simulation targets ShopLite, the course's own demo
 app, on `http://localhost:8080`.
 
-- Gatling 3.16.1, Java SDK
-- gatling-maven-plugin 4.22.3
+- Gatling 3.17.0, Java SDK
+- gatling-maven-plugin 4.23.0
 - Maven 3.10.2 through the wrapper (`./mvnw`), no Maven install needed
 - Any JDK from 11 to 25
 
