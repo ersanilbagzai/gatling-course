@@ -21,8 +21,15 @@ Read the `Java version` line: it must be 11 or newer.
 
 ## Run a simulation
 
-Start ShopLite first, then check that it is really ShopLite
-on port 8080:
+Get ShopLite from https://github.com/ersanilbagzai/shoplite and start it first:
+
+```bash
+git clone https://github.com/ersanilbagzai/shoplite.git
+cd shoplite
+./mvnw spring-boot:run
+```
+
+Then, in another terminal, check that it is really ShopLite on port 8080:
 
 ```bash
 curl -s localhost:8080/actuator/health
@@ -49,3 +56,9 @@ you are on:
 git tag -l 'v3-*'
 git switch -c my-07-03 v3-07-03-start
 ```
+
+The bonus lectures have branches of their own: `v3-appendix` (Java for
+testers), `v3-appendix-kotlin` and `v3-appendix-js`.
+
+The tags that start with `s` (`s02-03-start`, for example) belong to the
+earlier version of this course and use Gatling 3.16.1.
